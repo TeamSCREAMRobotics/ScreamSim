@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "name": "TARS",
+  "canBus": "canivore",
+  "odometryTopic": "",
+  "chassis": {
+    "massKg": 74.088,
+    "yawInertiaKgM2": 11,
+    "heightM": 0.5,
+    "deckHeightM": 0.175,
+    "contactSagM": 0.002,
+    "bumperSizeM": [
+      0.85,
+      0.85
+    ],
+    "bumperCenterM": [
+      0,
+      0
+    ],
+    "bumperThicknessM": 0,
+    "bumperCutouts": [],
+    "startPose": [
+      2,
+      4,
+      0
+    ],
+    "forward": "-y"
+  },
+  "drivetrain": {
+    "type": "swerve",
+    "wheelRadiusM": 0.0508,
+    "wheelFriction": 1.2,
+    "gyro": {
+      "type": "pigeon2",
+      "can": 0
+    },
+    "driveRatio": 7.03,
+    "steerRatio": 26.09090909090909,
+    "couplingRatio": 3.857142857142857,
+    "driveMotor": "krakenX60",
+    "steerMotor": "krakenX60FOC",
+    "driveEfficiency": 0.92,
+    "frictionCoupling": 0.5,
+    "tireSlipAngleDeg": 4,
+    "kineticFraction": 0.95,
+    "modules": [
+      {
+        "name": "fl",
+        "positionM": [
+          0.276225,
+          0.27305
+        ],
+        "drive": 20,
+        "steer": 21,
+        "encoder": 0
+      },
+      {
+        "name": "fr",
+        "positionM": [
+          0.276225,
+          -0.27305
+        ],
+        "drive": 22,
+        "steer": 23,
+        "encoder": 1
+      },
+      {
+        "name": "bl",
+        "positionM": [
+          -0.276225,
+          0.27305
+        ],
+        "drive": 24,
+        "steer": 25,
+        "encoder": 2
+      },
+      {
+        "name": "br",
+        "positionM": [
+          -0.276225,
+          -0.27305
+        ],
+        "drive": 26,
+        "steer": 27,
+        "encoder": 3
+      }
+    ]
+  },
+  "mechanisms": [
+    {
+      "name": "intakeWrist",
+      "joint": "revolute_1_2",
+      "motor": "krakenX60",
+      "motors": [
+        10
+      ],
+      "opposed": [],
+      "ratio": 50,
+      "rotorZeroAt": "lower",
+      "invert": false,
+      "friction": 0
+    },
+    {
+      "name": "hood",
+      "joint": "revolute_1_3",
+      "motor": "krakenX60",
+      "motors": [
+        8
+      ],
+      "opposed": [],
+      "ratio": 30.8333,
+      "rotorZeroAt": "lower",
+      "invert": false,
+      "friction": 0
+    }
+  ],
+  "rollers": [
+    {
+      "name": "intakeRollers",
+      "motor": "krakenX60",
+      "motors": [
+        9,
+        7
+      ],
+      "opposed": [
+        7
+      ],
+      "ratio": 2.5,
+      "inertiaKgM2": 0.0005
+    },
+    {
+      "name": "feeder",
+      "motor": "krakenX60",
+      "motors": [
+        4
+      ],
+      "opposed": [],
+      "ratio": 1,
+      "inertiaKgM2": 0.0005
+    },
+    {
+      "name": "flywheel",
+      "motor": "krakenX60",
+      "motors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "opposed": [
+        2,
+        3
+      ],
+      "ratio": 1,
+      "inertiaKgM2": 0.016
+    },
+    {
+      "name": "rollers",
+      "motor": "krakenX44",
+      "motors": [
+        6
+      ],
+      "opposed": [],
+      "ratio": 1,
+      "inertiaKgM2": 0.0005
+    }
+  ],
+  "intakes": [
+    {
+      "frame": "",
+      "centerM": [
+        0.488,
+        0,
+        0.085
+      ],
+      "sizeM": [
+        0.268,
+        0.643,
+        0.17
+      ],
+      "roller": "intakeRollers",
+      "minRollerRps": 5,
+      "requires": {
+        "mechanism": "intakeWrist",
+        "above": -0.2513
+      },
+      "deliverM": [
+        0.488,
+        0.3
+      ],
+      "deliverVelocityM": [
+        -1.5,
+        0,
+        0
+      ],
+      "transitSeconds": 0.15
+    }
+  ],
+  "colliders": [],
+  "passives": [],
+  "collision": {
+    "fromCad": true,
+    "floorM": 0.05,
+    "keepPieceSpacesOpen": true,
+    "pieceDiameterM": 0.150114,
+    "pieceSqueeze": 0.1,
+    "sliceM": 0.02
+  },
+  "conveyors": [
+    {
+      "name": "feeder floor",
+      "centerM": [
+        0.195,
+        -0.008,
+        0.27
+      ],
+      "sizeM": [
+        0.45,
+        0.57,
+        0.12
+      ],
+      "roller": "feeder",
+      "directionM": [
+        -1,
+        0,
+        0
+      ],
+      "metersPerRev": 0.13,
+      "grip": 1.5
+    }
+  ],
+  "hopper": {
+    "capacity": 60,
+    "preload": 8,
+    "centerM": [
+      0.276,
+      -0.008,
+      0.42
+    ],
+    "sizeM": [
+      0.615,
+      0.57,
+      0.42
+    ]
+  },
+  "shooters": [
+    {
+      "exitFrame": "",
+      "flywheel": "flywheel",
+      "feeder": "feeder",
+      "wheelRadiusM": 0.0508,
+      "efficiency": 0.62,
+      "spinRatio": 0,
+      "exitM": [
+        -0.17,
+        0,
+        0.511
+      ],
+      "launchAngleDeg": 69.2,
+      "hood": "hood",
+      "hoodDegPerUnit": -57.2958,
+      "hoodPivotM": [
+        -0.2825,
+        0.4734
+      ],
+      "yawDeg": 180,
+      "minFeederRps": 40,
+      "feedPerSecond": 36,
+      "feedCenterM": [
+        -0.028,
+        0,
+        0.221
+      ],
+      "feedSizeM": [
+        0.15,
+        0.56,
+        0.22
+      ],
+      "atOnce": 6,
+      "exitWidthM": 0.41,
+      "transitSeconds": 0.12,
+      "spreadDeg": 0.8,
+      "speedSpread": 0.01,
+      "shotEnergyFactor": 2
+    }
+  ],
+  "vision": {
+    "poseEstimate": true,
+    "targeting": true
+  },
+  "cameras": [
+    {
+      "type": "limelight",
+      "name": "limelight-shooter",
+      "poseM": [
+        -0.332,
+        0,
+        0.354
+      ],
+      "rpyDeg": [
+        0,
+        25,
+        180
+      ]
+    },
+    {
+      "type": "limelight",
+      "name": "limelight-right",
+      "poseM": [
+        0.006,
+        -0.323,
+        0.464
+      ],
+      "rpyDeg": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "type": "limelight",
+      "name": "limelight-left",
+      "poseM": [
+        0.006,
+        0.323,
+        0.464
+      ],
+      "rpyDeg": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "sensors": [
+    {
+      "name": "beam",
+      "type": "canrange",
+      "id": 0,
+      "centerM": [0.2, 0, 0.26],
+      "sizeM": [0.1, 0.4, 0.05]
+    },
+    {
+      "name": "beamOne",
+      "type": "canrange",
+      "id": 1,
+      "centerM": [-0.028, 0, 0.22],
+      "sizeM": [0.05, 0.4, 0.05]
+    }
+  ],
+  "import": {
+    "passiveJoints": {},
+    "fixedJoints": [
+      "revolute_2",
+      "revolute_2_1"
+    ],
+    "reassign": [
+      {
+        "link": "left_hood_plate",
+        "body": "hood"
+      }
+    ],
+    "excludeLinks": [
+      "game_piece"
+    ],
+    "materials": [],
+    "defaultMaterial": "aluminum"
+  }
+}

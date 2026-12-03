@@ -1,0 +1,59 @@
+// ScreamSim bridge: the one library a robot project adds to talk to the simulator.
+//
+//   gradlew publishToMavenLocal     build and install so a robot project can use the vendordep
+//
+// WPILib, Phoenix and photonlib are compile-only: the robot project supplies them at run time.
+
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.teamscreamrobotics'
+version = '0.1.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+
+def wpilibVersion = '2026.2.1'
+def phoenixVersion = '26.1.0'
+def photonVersion = 'v2026.3.4'
+def revVersion = '2026.0.5'
+
+repositories {
+    // The WPILib installer's offline copy, when present.
+    def offline = new File((System.getenv('PUBLIC') ?: System.getProperty('user.home')) + '/wpilib/2026/maven')
+    if (offline.exists()) maven { url = offline.toURI() }
+    maven { url = 'https://frcmaven.wpi.edu/artifactory/release' }
+    maven { url = 'https://maven.ctr-electronics.com/release/' }
+    maven { url = 'https://maven.photonvision.org/repository/internal' }
+    maven { url = 'https://maven.revrobotics.com/' }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly "edu.wpi.first.wpilibj:wpilibj-java:${wpilibVersion}"
+    compileOnly "edu.wpi.first.ntcore:ntcore-java:${wpilibVersion}"
+    compileOnly "edu.wpi.first.hal:hal-java:${wpilibVersion}"
+    compileOnly "edu.wpi.first.wpimath:wpimath-java:${wpilibVersion}"
+    compileOnly "edu.wpi.first.wpiutil:wpiutil-java:${wpilibVersion}"
+    compileOnly "edu.wpi.first.wpiunits:wpiunits-java:${wpilibVersion}"
+    compileOnly "com.ctre.phoenix6:wpiapi-java:${phoenixVersion}"
+    // Optional at run time: only robot projects with PhotonVision cameras need it.
+    compileOnly "edu.wpi.first.apriltag:apriltag-java:${wpilibVersion}"
+    compileOnly "org.photonvision:photonlib-java:${photonVersion}"
+    compileOnly "org.photonvision:photontargeting-java:${photonVersion}"
+    compileOnly "com.revrobotics.frc:REVLib-java:${revVersion}"
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            artifactId = 'screamsim-bridge'
+            from components.java
+        }
+    }
+}

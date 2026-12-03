@@ -1,0 +1,4726 @@
+{
+  "name": "2026 REBUILT",
+  "lengthM": 16.541,
+  "widthM": 8.069,
+  "wallHeightM": 0.508,
+  "boxes": [
+    {
+      "name": "guardrail",
+      "centerM": [
+        8.2705,
+        -0.02
+      ],
+      "sizeM": [
+        16.541,
+        0.04
+      ],
+      "heightM": [
+        0,
+        0.508
+      ],
+      "color": [
+        0.75,
+        0.85,
+        0.95,
+        0.18
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "guardrail top rail",
+      "centerM": [
+        8.2705,
+        -0.02
+      ],
+      "sizeM": [
+        16.541,
+        0.052000000000000005
+      ],
+      "heightM": [
+        0.468,
+        0.508
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "guardrail",
+      "centerM": [
+        8.2705,
+        8.089
+      ],
+      "sizeM": [
+        16.541,
+        0.04
+      ],
+      "heightM": [
+        0,
+        0.508
+      ],
+      "color": [
+        0.75,
+        0.85,
+        0.95,
+        0.18
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "guardrail top rail",
+      "centerM": [
+        8.2705,
+        8.089
+      ],
+      "sizeM": [
+        16.541,
+        0.052000000000000005
+      ],
+      "heightM": [
+        0.468,
+        0.508
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue alliance wall base",
+      "centerM": [
+        -0.02,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        8.069
+      ],
+      "heightM": [
+        0,
+        0.9347199999999999
+      ],
+      "color": [
+        0.5,
+        0.52,
+        0.55,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue alliance wall window",
+      "centerM": [
+        -0.02,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        8.069
+      ],
+      "heightM": [
+        0.9347199999999999,
+        2.0015199999999997
+      ],
+      "color": [
+        0.75,
+        0.85,
+        0.95,
+        0.18
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue alliance wall top rail",
+      "centerM": [
+        -0.02,
+        4.0345
+      ],
+      "sizeM": [
+        0.052000000000000005,
+        8.069
+      ],
+      "heightM": [
+        1.9515199999999997,
+        2.0015199999999997
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue driver station shelf",
+      "centerM": [
+        -0.195575,
+        4.0345
+      ],
+      "sizeM": [
+        0.31115,
+        5.2578
+      ],
+      "heightM": [
+        0.9047199999999999,
+        0.9347199999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue outpost opening",
+      "centerM": [
+        0.006,
+        0.6659626
+      ],
+      "sizeM": [
+        0.012,
+        0.80772
+      ],
+      "heightM": [
+        0.71374,
+        0.89154
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue outpost floor opening",
+      "centerM": [
+        0.006,
+        0.6659626
+      ],
+      "sizeM": [
+        0.012,
+        0.8128
+      ],
+      "heightM": [
+        0.047751999999999996,
+        0.225552
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub",
+      "centerM": [
+        4.6187613999999995,
+        4.0345
+      ],
+      "sizeM": [
+        1.1938,
+        1.1938
+      ],
+      "heightM": [
+        0,
+        1.4351
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame post",
+      "centerM": [
+        5.1902614,
+        4.606000000000001
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame post",
+      "centerM": [
+        5.1902614,
+        3.4630000000000005
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame post",
+      "centerM": [
+        4.047261399999999,
+        4.606000000000001
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame post",
+      "centerM": [
+        4.047261399999999,
+        3.4630000000000005
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub tag band",
+      "centerM": [
+        5.2006613999999995,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub tag band",
+      "centerM": [
+        4.6187613999999995,
+        4.6164000000000005
+      ],
+      "sizeM": [
+        1.0922,
+        0.01
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub light bar",
+      "centerM": [
+        4.6187613999999995,
+        4.611400000000001
+      ],
+      "sizeM": [
+        1.1938,
+        0.04
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub light bar",
+      "centerM": [
+        5.1956614,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        1.1938
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame rail",
+      "centerM": [
+        4.6187613999999995,
+        4.606000000000001
+      ],
+      "sizeM": [
+        1.0922,
+        0.0508
+      ],
+      "heightM": [
+        0.9144,
+        0.9652
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub tag band",
+      "centerM": [
+        4.036861399999999,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub tag band",
+      "centerM": [
+        4.6187613999999995,
+        3.4526000000000003
+      ],
+      "sizeM": [
+        1.0922,
+        0.01
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub light bar",
+      "centerM": [
+        4.6187613999999995,
+        3.4576000000000002
+      ],
+      "sizeM": [
+        1.1938,
+        0.04
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub light bar",
+      "centerM": [
+        4.041861399999999,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        1.1938
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub frame rail",
+      "centerM": [
+        4.6187613999999995,
+        3.4630000000000005
+      ],
+      "sizeM": [
+        1.0922,
+        0.0508
+      ],
+      "heightM": [
+        0.9144,
+        0.9652
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub graphic panel",
+      "centerM": [
+        4.036861399999999,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.35559999999999997,
+        0.9652
+      ],
+      "color": [
+        0.16,
+        0.5,
+        0.58,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub skirt",
+      "centerM": [
+        4.036861399999999,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0,
+        0.35559999999999997
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub exit header",
+      "centerM": [
+        5.2006613999999995,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.2286,
+        0.9652
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub exit divider",
+      "centerM": [
+        5.2006613999999995,
+        3.7614500000000004
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub exit divider",
+      "centerM": [
+        5.2006613999999995,
+        4.0345
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub exit divider",
+      "centerM": [
+        5.2006613999999995,
+        4.307550000000001
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue hub top",
+      "centerM": [
+        4.6187613999999995,
+        4.0345
+      ],
+      "sizeM": [
+        1.1138,
+        1.1138
+      ],
+      "heightM": [
+        1.3851,
+        1.3951
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue left trench support",
+      "centerM": [
+        4.6187613999999995,
+        6.633682
+      ],
+      "sizeM": [
+        1.1938,
+        0.31336400000000086
+      ],
+      "heightM": [
+        0,
+        1.0223499999999999
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue left trench overhead",
+      "centerM": [
+        4.6187613999999995,
+        7.429682000000001
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        1.278636
+      ],
+      "heightM": [
+        0.5651499999999999,
+        0.66675
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue left trench tag plate",
+      "centerM": [
+        4.6187613999999995,
+        7.4247756
+      ],
+      "sizeM": [
+        0.06490459999999999,
+        0.2667
+      ],
+      "heightM": [
+        0.66675,
+        1.0223499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue left trench pivot",
+      "centerM": [
+        4.6187613999999995,
+        6.866564
+      ],
+      "sizeM": [
+        0.15110459999999998,
+        0.15239999999999998
+      ],
+      "heightM": [
+        0.53975,
+        0.6921499999999999
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue left trench arm foot",
+      "centerM": [
+        4.6187613999999995,
+        8.039000000000001
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        0.06
+      ],
+      "heightM": [
+        0.508,
+        0.5651499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue right trench support",
+      "centerM": [
+        4.6187613999999995,
+        1.4353180000000008
+      ],
+      "sizeM": [
+        1.1938,
+        0.3133640000000013
+      ],
+      "heightM": [
+        0,
+        1.0223499999999999
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue right trench overhead",
+      "centerM": [
+        4.6187613999999995,
+        0.639318
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        1.278636
+      ],
+      "heightM": [
+        0.5651499999999999,
+        0.66675
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue right trench tag plate",
+      "centerM": [
+        4.6187613999999995,
+        0.6444996
+      ],
+      "sizeM": [
+        0.06490459999999999,
+        0.2667
+      ],
+      "heightM": [
+        0.66675,
+        1.0223499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue right trench pivot",
+      "centerM": [
+        4.6187613999999995,
+        1.202436
+      ],
+      "sizeM": [
+        0.15110459999999998,
+        0.15239999999999998
+      ],
+      "heightM": [
+        0.53975,
+        0.6921499999999999
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue right trench arm foot",
+      "centerM": [
+        4.6187613999999995,
+        0.03
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        0.06
+      ],
+      "heightM": [
+        0.508,
+        0.5651499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower base",
+      "centerM": [
+        0.573786,
+        3.7457125999999996
+      ],
+      "sizeM": [
+        1.147572,
+        0.9905999999999999
+      ],
+      "heightM": [
+        0,
+        0.012
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower upright",
+      "centerM": [
+        1.0607039999999999,
+        4.174337599999999
+      ],
+      "sizeM": [
+        0.08889999999999999,
+        0.038099999999999995
+      ],
+      "heightM": [
+        0,
+        1.8313399999999997
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower upright",
+      "centerM": [
+        1.0607039999999999,
+        3.3170876
+      ],
+      "sizeM": [
+        0.08889999999999999,
+        0.038099999999999995
+      ],
+      "heightM": [
+        0,
+        1.8313399999999997
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower wall frame",
+      "centerM": [
+        0.02,
+        4.351187599999999
+      ],
+      "sizeM": [
+        0.04,
+        0.04
+      ],
+      "heightM": [
+        0,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower wall frame",
+      "centerM": [
+        0.02,
+        3.1402376
+      ],
+      "sizeM": [
+        0.04,
+        0.04
+      ],
+      "heightM": [
+        0,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue tower wall frame top",
+      "centerM": [
+        0.02,
+        3.7457125999999996
+      ],
+      "sizeM": [
+        0.04,
+        1.25095
+      ],
+      "heightM": [
+        1.94755,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue depot barrier",
+      "centerM": [
+        0.6476999999999999,
+        5.963122
+      ],
+      "sizeM": [
+        0.07619999999999999,
+        1.0668
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue depot barrier",
+      "centerM": [
+        0.3429,
+        6.4584220000000006
+      ],
+      "sizeM": [
+        0.6858,
+        0.07619999999999999
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "blue depot barrier",
+      "centerM": [
+        0.3429,
+        5.467822
+      ],
+      "sizeM": [
+        0.6858,
+        0.07619999999999999
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 0
+    },
+    {
+      "name": "red alliance wall base",
+      "centerM": [
+        16.561,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        8.069
+      ],
+      "heightM": [
+        0,
+        0.9347199999999999
+      ],
+      "color": [
+        0.5,
+        0.52,
+        0.55,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red alliance wall window",
+      "centerM": [
+        16.561,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        8.069
+      ],
+      "heightM": [
+        0.9347199999999999,
+        2.0015199999999997
+      ],
+      "color": [
+        0.75,
+        0.85,
+        0.95,
+        0.18
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red alliance wall top rail",
+      "centerM": [
+        16.561,
+        4.0345
+      ],
+      "sizeM": [
+        0.052000000000000005,
+        8.069
+      ],
+      "heightM": [
+        1.9515199999999997,
+        2.0015199999999997
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red driver station shelf",
+      "centerM": [
+        16.736575000000002,
+        4.0345
+      ],
+      "sizeM": [
+        0.31115,
+        5.2578
+      ],
+      "heightM": [
+        0.9047199999999999,
+        0.9347199999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red outpost opening",
+      "centerM": [
+        16.535,
+        7.4030374000000005
+      ],
+      "sizeM": [
+        0.012,
+        0.80772
+      ],
+      "heightM": [
+        0.71374,
+        0.89154
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red outpost floor opening",
+      "centerM": [
+        16.535,
+        7.4030374000000005
+      ],
+      "sizeM": [
+        0.012,
+        0.8128
+      ],
+      "heightM": [
+        0.047751999999999996,
+        0.225552
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub",
+      "centerM": [
+        11.9222386,
+        4.0345
+      ],
+      "sizeM": [
+        1.1938,
+        1.1938
+      ],
+      "heightM": [
+        0,
+        1.4351
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame post",
+      "centerM": [
+        11.3507386,
+        3.463
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame post",
+      "centerM": [
+        11.3507386,
+        4.606
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame post",
+      "centerM": [
+        12.4937386,
+        3.463
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame post",
+      "centerM": [
+        12.4937386,
+        4.606
+      ],
+      "sizeM": [
+        0.0508,
+        0.0508
+      ],
+      "heightM": [
+        0,
+        1.3951
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub tag band",
+      "centerM": [
+        11.3403386,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub tag band",
+      "centerM": [
+        11.9222386,
+        3.4526000000000003
+      ],
+      "sizeM": [
+        1.0922,
+        0.01
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub light bar",
+      "centerM": [
+        11.9222386,
+        3.4576000000000002
+      ],
+      "sizeM": [
+        1.1938,
+        0.04
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub light bar",
+      "centerM": [
+        11.345338600000002,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        1.1938
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame rail",
+      "centerM": [
+        11.9222386,
+        3.463
+      ],
+      "sizeM": [
+        1.0922,
+        0.0508
+      ],
+      "heightM": [
+        0.9144,
+        0.9652
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub tag band",
+      "centerM": [
+        12.504138600000001,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub tag band",
+      "centerM": [
+        11.9222386,
+        4.6164000000000005
+      ],
+      "sizeM": [
+        1.0922,
+        0.01
+      ],
+      "heightM": [
+        0.9652,
+        1.3951
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub light bar",
+      "centerM": [
+        11.9222386,
+        4.611400000000001
+      ],
+      "sizeM": [
+        1.1938,
+        0.04
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub light bar",
+      "centerM": [
+        12.499138600000002,
+        4.0345
+      ],
+      "sizeM": [
+        0.04,
+        1.1938
+      ],
+      "heightM": [
+        1.3951,
+        1.4351
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub frame rail",
+      "centerM": [
+        11.9222386,
+        4.606
+      ],
+      "sizeM": [
+        1.0922,
+        0.0508
+      ],
+      "heightM": [
+        0.9144,
+        0.9652
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub graphic panel",
+      "centerM": [
+        12.504138600000001,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.35559999999999997,
+        0.9652
+      ],
+      "color": [
+        0.16,
+        0.5,
+        0.58,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub skirt",
+      "centerM": [
+        12.504138600000001,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0,
+        0.35559999999999997
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub exit header",
+      "centerM": [
+        11.3403386,
+        4.0345
+      ],
+      "sizeM": [
+        0.01,
+        1.0922
+      ],
+      "heightM": [
+        0.2286,
+        0.9652
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub exit divider",
+      "centerM": [
+        11.3403386,
+        4.307550000000001
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub exit divider",
+      "centerM": [
+        11.3403386,
+        4.0345
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub exit divider",
+      "centerM": [
+        11.3403386,
+        3.76145
+      ],
+      "sizeM": [
+        0.02,
+        0.0254
+      ],
+      "heightM": [
+        0,
+        0.2286
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red hub top",
+      "centerM": [
+        11.9222386,
+        4.0345
+      ],
+      "sizeM": [
+        1.1138,
+        1.1138
+      ],
+      "heightM": [
+        1.3851,
+        1.3951
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red left trench support",
+      "centerM": [
+        11.9222386,
+        1.4353180000000005
+      ],
+      "sizeM": [
+        1.1938,
+        0.31336400000000086
+      ],
+      "heightM": [
+        0,
+        1.0223499999999999
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 180
+    },
+    {
+      "name": "red left trench overhead",
+      "centerM": [
+        11.9222386,
+        0.6393180000000003
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        1.278636
+      ],
+      "heightM": [
+        0.5651499999999999,
+        0.66675
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red left trench tag plate",
+      "centerM": [
+        11.9222386,
+        0.6442244000000006
+      ],
+      "sizeM": [
+        0.06490459999999999,
+        0.2667
+      ],
+      "heightM": [
+        0.66675,
+        1.0223499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red left trench pivot",
+      "centerM": [
+        11.9222386,
+        1.2024360000000005
+      ],
+      "sizeM": [
+        0.15110459999999998,
+        0.15239999999999998
+      ],
+      "heightM": [
+        0.53975,
+        0.6921499999999999
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red left trench arm foot",
+      "centerM": [
+        11.9222386,
+        0.02999999999999936
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        0.06
+      ],
+      "heightM": [
+        0.508,
+        0.5651499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red right trench support",
+      "centerM": [
+        11.9222386,
+        6.633682
+      ],
+      "sizeM": [
+        1.1938,
+        0.3133640000000013
+      ],
+      "heightM": [
+        0,
+        1.0223499999999999
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": false,
+      "yawDeg": 180
+    },
+    {
+      "name": "red right trench overhead",
+      "centerM": [
+        11.9222386,
+        7.429682000000001
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        1.278636
+      ],
+      "heightM": [
+        0.5651499999999999,
+        0.66675
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red right trench tag plate",
+      "centerM": [
+        11.9222386,
+        7.424500400000001
+      ],
+      "sizeM": [
+        0.06490459999999999,
+        0.2667
+      ],
+      "heightM": [
+        0.66675,
+        1.0223499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red right trench pivot",
+      "centerM": [
+        11.9222386,
+        6.866564
+      ],
+      "sizeM": [
+        0.15110459999999998,
+        0.15239999999999998
+      ],
+      "heightM": [
+        0.53975,
+        0.6921499999999999
+      ],
+      "color": [
+        0.26,
+        0.28,
+        0.31,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red right trench arm foot",
+      "centerM": [
+        11.9222386,
+        8.039000000000001
+      ],
+      "sizeM": [
+        0.07490459999999999,
+        0.06
+      ],
+      "heightM": [
+        0.508,
+        0.5651499999999999
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower base",
+      "centerM": [
+        15.967214,
+        4.323287400000002
+      ],
+      "sizeM": [
+        1.147572,
+        0.9905999999999999
+      ],
+      "heightM": [
+        0,
+        0.012
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower upright",
+      "centerM": [
+        15.480296000000001,
+        3.8946624000000014
+      ],
+      "sizeM": [
+        0.08889999999999999,
+        0.038099999999999995
+      ],
+      "heightM": [
+        0,
+        1.8313399999999997
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower upright",
+      "centerM": [
+        15.480296000000001,
+        4.751912400000001
+      ],
+      "sizeM": [
+        0.08889999999999999,
+        0.038099999999999995
+      ],
+      "heightM": [
+        0,
+        1.8313399999999997
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower wall frame",
+      "centerM": [
+        16.521,
+        3.7178124000000015
+      ],
+      "sizeM": [
+        0.04,
+        0.04
+      ],
+      "heightM": [
+        0,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower wall frame",
+      "centerM": [
+        16.521,
+        4.928762400000001
+      ],
+      "sizeM": [
+        0.04,
+        0.04
+      ],
+      "heightM": [
+        0,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red tower wall frame top",
+      "centerM": [
+        16.521,
+        4.323287400000002
+      ],
+      "sizeM": [
+        0.04,
+        1.25095
+      ],
+      "heightM": [
+        1.94755,
+        1.98755
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red depot barrier",
+      "centerM": [
+        15.8933,
+        2.1058780000000006
+      ],
+      "sizeM": [
+        0.07619999999999999,
+        1.0668
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red depot barrier",
+      "centerM": [
+        16.1981,
+        1.6105780000000003
+      ],
+      "sizeM": [
+        0.6858,
+        0.07619999999999999
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    },
+    {
+      "name": "red depot barrier",
+      "centerM": [
+        16.1981,
+        2.601178000000001
+      ],
+      "sizeM": [
+        0.6858,
+        0.07619999999999999
+      ],
+      "heightM": [
+        0,
+        0.028575
+      ],
+      "color": [
+        0.35,
+        0.36,
+        0.38,
+        1
+      ],
+      "solid": false,
+      "visible": true,
+      "yawDeg": 180
+    }
+  ],
+  "pipes": [
+    {
+      "name": "blue hub net frame",
+      "fromM": [
+        5.215661399999999,
+        4.6314,
+        1.4351
+      ],
+      "toM": [
+        5.4696614,
+        4.491700000000001,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue hub net brace",
+      "fromM": [
+        4.0218614,
+        4.6314,
+        1.4351
+      ],
+      "toM": [
+        5.4696614,
+        4.491700000000001,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue hub net frame",
+      "fromM": [
+        5.215661399999999,
+        3.4376000000000007,
+        1.4351
+      ],
+      "toM": [
+        5.4696614,
+        3.5773000000000006,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue hub net brace",
+      "fromM": [
+        4.0218614,
+        3.4376000000000007,
+        1.4351
+      ],
+      "toM": [
+        5.4696614,
+        3.5773000000000006,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue hub net frame",
+      "fromM": [
+        5.4696614,
+        3.5773000000000006,
+        3.048
+      ],
+      "toM": [
+        5.4696614,
+        4.491700000000001,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue tower support",
+      "fromM": [
+        1.0607039999999999,
+        4.174337599999999,
+        1.101852
+      ],
+      "toM": [
+        0,
+        4.174337599999999,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue tower support",
+      "fromM": [
+        1.0607039999999999,
+        4.174337599999999,
+        0.7213599999999999
+      ],
+      "toM": [
+        0,
+        4.174337599999999,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue tower support",
+      "fromM": [
+        1.0607039999999999,
+        3.3170876,
+        1.101852
+      ],
+      "toM": [
+        0,
+        3.3170876,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue tower support",
+      "fromM": [
+        1.0607039999999999,
+        3.3170876,
+        0.7213599999999999
+      ],
+      "toM": [
+        0,
+        3.3170876,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "blue tower rung 27 in",
+      "fromM": [
+        1.0607039999999999,
+        3.1488125999999994,
+        0.6858
+      ],
+      "toM": [
+        1.0607039999999999,
+        4.3426126,
+        0.6858
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true
+    },
+    {
+      "name": "blue tower rung 45 in",
+      "fromM": [
+        1.0607039999999999,
+        3.1488125999999994,
+        1.143
+      ],
+      "toM": [
+        1.0607039999999999,
+        4.3426126,
+        1.143
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true
+    },
+    {
+      "name": "blue tower rung 63 in",
+      "fromM": [
+        1.0607039999999999,
+        3.1488125999999994,
+        1.6001999999999998
+      ],
+      "toM": [
+        1.0607039999999999,
+        4.3426126,
+        1.6001999999999998
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ],
+      "solid": true
+    },
+    {
+      "name": "red hub net frame",
+      "fromM": [
+        11.325338600000002,
+        3.4376000000000007,
+        1.4351
+      ],
+      "toM": [
+        11.0713386,
+        3.5773,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red hub net brace",
+      "fromM": [
+        12.519138600000002,
+        3.4376000000000007,
+        1.4351
+      ],
+      "toM": [
+        11.0713386,
+        3.5773,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red hub net frame",
+      "fromM": [
+        11.325338600000002,
+        4.6314,
+        1.4351
+      ],
+      "toM": [
+        11.0713386,
+        4.4917,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red hub net brace",
+      "fromM": [
+        12.519138600000002,
+        4.6314,
+        1.4351
+      ],
+      "toM": [
+        11.0713386,
+        4.4917,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red hub net frame",
+      "fromM": [
+        11.0713386,
+        4.4917,
+        3.048
+      ],
+      "toM": [
+        11.0713386,
+        3.5773,
+        3.048
+      ],
+      "diameterM": 0.03175,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red tower support",
+      "fromM": [
+        15.480296000000001,
+        3.8946624000000014,
+        1.101852
+      ],
+      "toM": [
+        16.541,
+        3.8946624000000014,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red tower support",
+      "fromM": [
+        15.480296000000001,
+        3.8946624000000014,
+        0.7213599999999999
+      ],
+      "toM": [
+        16.541,
+        3.8946624000000014,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red tower support",
+      "fromM": [
+        15.480296000000001,
+        4.751912400000001,
+        1.101852
+      ],
+      "toM": [
+        16.541,
+        4.751912400000001,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red tower support",
+      "fromM": [
+        15.480296000000001,
+        4.751912400000001,
+        0.7213599999999999
+      ],
+      "toM": [
+        16.541,
+        4.751912400000001,
+        1.101852
+      ],
+      "diameterM": 0.038099999999999995,
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ],
+      "solid": false
+    },
+    {
+      "name": "red tower rung 27 in",
+      "fromM": [
+        15.480296000000001,
+        4.920187400000001,
+        0.6858
+      ],
+      "toM": [
+        15.480296000000001,
+        3.726387400000001,
+        0.6858
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true
+    },
+    {
+      "name": "red tower rung 45 in",
+      "fromM": [
+        15.480296000000001,
+        4.920187400000001,
+        1.143
+      ],
+      "toM": [
+        15.480296000000001,
+        3.726387400000001,
+        1.143
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true
+    },
+    {
+      "name": "red tower rung 63 in",
+      "fromM": [
+        15.480296000000001,
+        4.920187400000001,
+        1.6001999999999998
+      ],
+      "toM": [
+        15.480296000000001,
+        3.726387400000001,
+        1.6001999999999998
+      ],
+      "diameterM": 0.04216399999999999,
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ],
+      "solid": true
+    }
+  ],
+  "panels": [
+    {
+      "name": "blue hub ramp",
+      "pointsM": [
+        [
+          4.072661399999999,
+          3.488400000000001,
+          0.762
+        ],
+        [
+          4.072661399999999,
+          4.5806000000000004,
+          0.762
+        ],
+        [
+          5.215661399999999,
+          4.5806000000000004,
+          0.0254
+        ],
+        [
+          5.215661399999999,
+          3.488400000000001,
+          0.0254
+        ]
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.875598900410512,
+          4.0345,
+          1.4351
+        ],
+        [
+          4.7471801502052555,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          4.924520329060133,
+          4.56409,
+          1.8288
+        ],
+        [
+          5.230279258120268,
+          4.0345,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.7471801502052555,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          4.490342649794743,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          4.313002470939866,
+          4.56409,
+          1.8288
+        ],
+        [
+          4.924520329060133,
+          4.56409,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.490342649794743,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          4.361923899589487,
+          4.0345,
+          1.4351
+        ],
+        [
+          4.007243541879731,
+          4.0345,
+          1.8288
+        ],
+        [
+          4.313002470939866,
+          4.56409,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.361923899589487,
+          4.0345,
+          1.4351
+        ],
+        [
+          4.490342649794743,
+          3.8120722000000007,
+          1.4351
+        ],
+        [
+          4.313002470939865,
+          3.5049100000000006,
+          1.8288
+        ],
+        [
+          4.007243541879731,
+          4.0345,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.490342649794743,
+          3.8120722000000007,
+          1.4351
+        ],
+        [
+          4.7471801502052555,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          4.924520329060133,
+          3.5049100000000006,
+          1.8288
+        ],
+        [
+          4.313002470939865,
+          3.5049100000000006,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "blue hub funnel",
+      "pointsM": [
+        [
+          4.7471801502052555,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          4.875598900410512,
+          4.0345,
+          1.4351
+        ],
+        [
+          5.230279258120268,
+          4.0345,
+          1.8288
+        ],
+        [
+          4.924520329060133,
+          3.5049100000000006,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "blue hub throat",
+      "pointsM": [
+        [
+          4.875598900410512,
+          4.0345,
+          1.4381
+        ],
+        [
+          4.7471801502052555,
+          4.256927800000001,
+          1.4381
+        ],
+        [
+          4.490342649794743,
+          4.256927800000001,
+          1.4381
+        ],
+        [
+          4.361923899589487,
+          4.0345,
+          1.4381
+        ],
+        [
+          4.490342649794743,
+          3.8120722000000007,
+          1.4381
+        ],
+        [
+          4.7471801502052555,
+          3.8120722000000002,
+          1.4381
+        ]
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ]
+    },
+    {
+      "name": "blue hub net",
+      "pointsM": [
+        [
+          5.215661399999999,
+          3.4376000000000007,
+          1.4351
+        ],
+        [
+          5.215661399999999,
+          4.6314,
+          1.4351
+        ],
+        [
+          5.4696614,
+          4.491700000000001,
+          3.048
+        ],
+        [
+          5.4696614,
+          3.5773000000000006,
+          3.048
+        ]
+      ],
+      "color": [
+        0.06,
+        0.06,
+        0.07,
+        0.55
+      ]
+    },
+    {
+      "name": "blue left trench support side",
+      "pointsM": [
+        [
+          4.0218614,
+          6.476999999999999,
+          0
+        ],
+        [
+          4.0218614,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          6.476999999999999,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support side",
+      "pointsM": [
+        [
+          4.0218614,
+          6.790364,
+          0
+        ],
+        [
+          4.0218614,
+          6.790364,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          6.790364,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          6.790364,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support skin",
+      "pointsM": [
+        [
+          4.0218614,
+          6.476999999999999,
+          0
+        ],
+        [
+          4.0218614,
+          6.790364,
+          0
+        ],
+        [
+          4.0218614,
+          6.790364,
+          0.2032
+        ],
+        [
+          4.0218614,
+          6.476999999999999,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support skin",
+      "pointsM": [
+        [
+          4.0218614,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          4.0218614,
+          6.790364,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          4.466361399999999,
+          6.476999999999999,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support skin",
+      "pointsM": [
+        [
+          4.466361399999999,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          4.466361399999999,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          6.476999999999999,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support skin",
+      "pointsM": [
+        [
+          4.7711613999999996,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          6.790364,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          6.476999999999999,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue left trench support skin",
+      "pointsM": [
+        [
+          5.215661399999999,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          6.790364,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          6.790364,
+          0
+        ],
+        [
+          5.215661399999999,
+          6.476999999999999,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support side",
+      "pointsM": [
+        [
+          4.0218614,
+          1.5920000000000014,
+          0
+        ],
+        [
+          4.0218614,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          1.5920000000000014,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support side",
+      "pointsM": [
+        [
+          4.0218614,
+          1.278636,
+          0
+        ],
+        [
+          4.0218614,
+          1.278636,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          1.278636,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          1.278636,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support skin",
+      "pointsM": [
+        [
+          4.0218614,
+          1.5920000000000014,
+          0
+        ],
+        [
+          4.0218614,
+          1.278636,
+          0
+        ],
+        [
+          4.0218614,
+          1.278636,
+          0.2032
+        ],
+        [
+          4.0218614,
+          1.5920000000000014,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support skin",
+      "pointsM": [
+        [
+          4.0218614,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          4.0218614,
+          1.278636,
+          0.2032
+        ],
+        [
+          4.466361399999999,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          4.466361399999999,
+          1.5920000000000014,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support skin",
+      "pointsM": [
+        [
+          4.466361399999999,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          4.466361399999999,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          1.5920000000000014,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support skin",
+      "pointsM": [
+        [
+          4.7711613999999996,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          4.7711613999999996,
+          1.278636,
+          1.0223499999999999
+        ],
+        [
+          5.215661399999999,
+          1.278636,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          1.5920000000000014,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right trench support skin",
+      "pointsM": [
+        [
+          5.215661399999999,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          1.278636,
+          0.2032
+        ],
+        [
+          5.215661399999999,
+          1.278636,
+          0
+        ],
+        [
+          5.215661399999999,
+          1.5920000000000014,
+          0
+        ]
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "red hub ramp",
+      "pointsM": [
+        [
+          12.468338600000001,
+          4.5806000000000004,
+          0.762
+        ],
+        [
+          12.468338600000001,
+          3.4884000000000004,
+          0.762
+        ],
+        [
+          11.325338600000002,
+          3.4884000000000004,
+          0.0254
+        ],
+        [
+          11.325338600000002,
+          4.5806000000000004,
+          0.0254
+        ]
+      ],
+      "color": [
+        0.62,
+        0.64,
+        0.67,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          11.665401099589488,
+          4.0345,
+          1.4351
+        ],
+        [
+          11.793819849794744,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          11.616479670939867,
+          3.5049100000000006,
+          1.8288
+        ],
+        [
+          11.310720741879733,
+          4.0345,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          11.793819849794744,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          12.050657350205256,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          12.227997529060135,
+          3.5049100000000006,
+          1.8288
+        ],
+        [
+          11.616479670939867,
+          3.5049100000000006,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          12.050657350205256,
+          3.8120722000000002,
+          1.4351
+        ],
+        [
+          12.179076100410512,
+          4.0345,
+          1.4351
+        ],
+        [
+          12.53375645812027,
+          4.0345,
+          1.8288
+        ],
+        [
+          12.227997529060135,
+          3.5049100000000006,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          12.179076100410512,
+          4.0345,
+          1.4351
+        ],
+        [
+          12.050657350205256,
+          4.2569278,
+          1.4351
+        ],
+        [
+          12.227997529060136,
+          4.56409,
+          1.8288
+        ],
+        [
+          12.53375645812027,
+          4.0345,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          12.050657350205256,
+          4.2569278,
+          1.4351
+        ],
+        [
+          11.793819849794744,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          11.616479670939867,
+          4.56409,
+          1.8288
+        ],
+        [
+          12.227997529060136,
+          4.56409,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.86,
+        0.87,
+        0.89,
+        1
+      ]
+    },
+    {
+      "name": "red hub funnel",
+      "pointsM": [
+        [
+          11.793819849794744,
+          4.256927800000001,
+          1.4351
+        ],
+        [
+          11.665401099589488,
+          4.0345,
+          1.4351
+        ],
+        [
+          11.310720741879733,
+          4.0345,
+          1.8288
+        ],
+        [
+          11.616479670939867,
+          4.56409,
+          1.8288
+        ]
+      ],
+      "color": [
+        0.72,
+        0.73,
+        0.76,
+        1
+      ]
+    },
+    {
+      "name": "red hub throat",
+      "pointsM": [
+        [
+          11.665401099589488,
+          4.0345,
+          1.4381
+        ],
+        [
+          11.793819849794744,
+          3.8120722000000002,
+          1.4381
+        ],
+        [
+          12.050657350205256,
+          3.8120722000000002,
+          1.4381
+        ],
+        [
+          12.179076100410512,
+          4.0345,
+          1.4381
+        ],
+        [
+          12.050657350205256,
+          4.2569278,
+          1.4381
+        ],
+        [
+          11.793819849794744,
+          4.256927800000001,
+          1.4381
+        ]
+      ],
+      "color": [
+        0.05,
+        0.05,
+        0.06,
+        1
+      ]
+    },
+    {
+      "name": "red hub net",
+      "pointsM": [
+        [
+          11.325338600000002,
+          4.6314,
+          1.4351
+        ],
+        [
+          11.325338600000002,
+          3.4376000000000007,
+          1.4351
+        ],
+        [
+          11.0713386,
+          3.5773,
+          3.048
+        ],
+        [
+          11.0713386,
+          4.4917,
+          3.048
+        ]
+      ],
+      "color": [
+        0.06,
+        0.06,
+        0.07,
+        0.55
+      ]
+    },
+    {
+      "name": "red left trench support side",
+      "pointsM": [
+        [
+          12.519138600000002,
+          1.5920000000000014,
+          0
+        ],
+        [
+          12.519138600000002,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          12.0746386,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          1.5920000000000014,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support side",
+      "pointsM": [
+        [
+          12.519138600000002,
+          1.2786360000000005,
+          0
+        ],
+        [
+          12.519138600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          12.0746386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          1.2786360000000005,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support skin",
+      "pointsM": [
+        [
+          12.519138600000002,
+          1.5920000000000014,
+          0
+        ],
+        [
+          12.519138600000002,
+          1.2786360000000005,
+          0
+        ],
+        [
+          12.519138600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          12.519138600000002,
+          1.5920000000000014,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support skin",
+      "pointsM": [
+        [
+          12.519138600000002,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          12.519138600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          12.0746386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          12.0746386,
+          1.5920000000000014,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support skin",
+      "pointsM": [
+        [
+          12.0746386,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          12.0746386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          1.5920000000000014,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support skin",
+      "pointsM": [
+        [
+          11.7698386,
+          1.5920000000000014,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          1.2786360000000005,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          1.5920000000000014,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red left trench support skin",
+      "pointsM": [
+        [
+          11.325338600000002,
+          1.5920000000000014,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          1.2786360000000005,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          1.2786360000000005,
+          0
+        ],
+        [
+          11.325338600000002,
+          1.5920000000000014,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support side",
+      "pointsM": [
+        [
+          12.519138600000002,
+          6.476999999999999,
+          0
+        ],
+        [
+          12.519138600000002,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          12.0746386,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          6.476999999999999,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support side",
+      "pointsM": [
+        [
+          12.519138600000002,
+          6.790364,
+          0
+        ],
+        [
+          12.519138600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          12.0746386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          6.790364,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support skin",
+      "pointsM": [
+        [
+          12.519138600000002,
+          6.476999999999999,
+          0
+        ],
+        [
+          12.519138600000002,
+          6.790364,
+          0
+        ],
+        [
+          12.519138600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          12.519138600000002,
+          6.476999999999999,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support skin",
+      "pointsM": [
+        [
+          12.519138600000002,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          12.519138600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          12.0746386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          12.0746386,
+          6.476999999999999,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support skin",
+      "pointsM": [
+        [
+          12.0746386,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          12.0746386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          6.476999999999999,
+          1.0223499999999999
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support skin",
+      "pointsM": [
+        [
+          11.7698386,
+          6.476999999999999,
+          1.0223499999999999
+        ],
+        [
+          11.7698386,
+          6.790364,
+          1.0223499999999999
+        ],
+        [
+          11.325338600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          6.476999999999999,
+          0.2032
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right trench support skin",
+      "pointsM": [
+        [
+          11.325338600000002,
+          6.476999999999999,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          6.790364,
+          0.2032
+        ],
+        [
+          11.325338600000002,
+          6.790364,
+          0
+        ],
+        [
+          11.325338600000002,
+          6.476999999999999,
+          0
+        ]
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    }
+  ],
+  "bumps": [
+    {
+      "name": "blue left bump",
+      "centerM": [
+        4.6187613999999995,
+        5.5542
+      ],
+      "sizeM": [
+        1.1277599999999999,
+        1.8455999999999992
+      ],
+      "peakHeightM": 0.1654302,
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "blue right bump",
+      "centerM": [
+        4.6187613999999995,
+        2.514800000000001
+      ],
+      "sizeM": [
+        1.1277599999999999,
+        1.8455999999999992
+      ],
+      "peakHeightM": 0.1654302,
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "name": "red left bump",
+      "centerM": [
+        11.9222386,
+        2.514800000000001
+      ],
+      "sizeM": [
+        1.1277599999999999,
+        1.8455999999999992
+      ],
+      "peakHeightM": 0.1654302,
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "name": "red right bump",
+      "centerM": [
+        11.9222386,
+        5.5542
+      ],
+      "sizeM": [
+        1.1277599999999999,
+        1.8455999999999992
+      ],
+      "peakHeightM": 0.1654302,
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "name": "blue outpost",
+      "centerM": [
+        0.2,
+        0.6659626
+      ],
+      "sizeM": [
+        0.4,
+        0.80772
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        0.35
+      ]
+    },
+    {
+      "name": "blue depot",
+      "centerM": [
+        0.3429,
+        5.963122
+      ],
+      "sizeM": [
+        0.6858,
+        1.0668
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        0.35
+      ]
+    },
+    {
+      "name": "red outpost",
+      "centerM": [
+        16.341,
+        7.4030374000000005
+      ],
+      "sizeM": [
+        0.4,
+        0.80772
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        0.35
+      ]
+    },
+    {
+      "name": "red depot",
+      "centerM": [
+        16.1981,
+        2.1058780000000006
+      ],
+      "sizeM": [
+        0.6858,
+        1.0668
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        0.35
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "fromM": [
+        4.0218614,
+        0
+      ],
+      "toM": [
+        4.0218614,
+        8.069
+      ],
+      "color": [
+        0.05,
+        0.3,
+        0.78,
+        1
+      ]
+    },
+    {
+      "fromM": [
+        12.519138600000002,
+        8.069
+      ],
+      "toM": [
+        12.519138600000002,
+        0
+      ],
+      "color": [
+        0.8,
+        0.1,
+        0.12,
+        1
+      ]
+    },
+    {
+      "fromM": [
+        8.2705,
+        0
+      ],
+      "toM": [
+        8.2705,
+        8.069
+      ],
+      "color": [
+        0.92,
+        0.92,
+        0.92,
+        1
+      ]
+    }
+  ],
+  "fuelDiameterM": 0.150114,
+  "fuelMassKg": 0.215,
+  "fuel": [
+    {
+      "name": "blue depot",
+      "centerM": [
+        0.30479999999999996,
+        5.963122
+      ],
+      "sizeM": [
+        0.61,
+        0.92
+      ],
+      "count": 24
+    },
+    {
+      "name": "red depot",
+      "centerM": [
+        16.2362,
+        2.1058780000000006
+      ],
+      "sizeM": [
+        0.61,
+        0.92
+      ],
+      "count": 24
+    },
+    {
+      "name": "neutral zone",
+      "centerM": [
+        8.2705,
+        4.0345
+      ],
+      "sizeM": [
+        1.8288,
+        5.2324
+      ],
+      "count": 400
+    }
+  ],
+  "goals": [
+    {
+      "name": "blue hub",
+      "alliance": "blue",
+      "centerM": [
+        4.6187613999999995,
+        4.0345
+      ],
+      "throatRadiusM": 0.25683750041051245,
+      "floorHeightM": 1.4351,
+      "rimHeightM": 1.8288,
+      "exitsM": [
+        [
+          5.335661399999999,
+          3.624925,
+          0.09
+        ],
+        [
+          5.335661399999999,
+          3.8979750000000006,
+          0.09
+        ],
+        [
+          5.335661399999999,
+          4.171025,
+          0.09
+        ],
+        [
+          5.335661399999999,
+          4.444075000000001,
+          0.09
+        ]
+      ],
+      "exitVelocityM": [
+        1.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "red hub",
+      "alliance": "red",
+      "centerM": [
+        11.9222386,
+        4.0345
+      ],
+      "throatRadiusM": 0.25683750041051245,
+      "floorHeightM": 1.4351,
+      "rimHeightM": 1.8288,
+      "exitsM": [
+        [
+          11.205338600000001,
+          4.444075000000001,
+          0.09
+        ],
+        [
+          11.205338600000001,
+          4.171025,
+          0.09
+        ],
+        [
+          11.205338600000001,
+          3.8979750000000006,
+          0.09
+        ],
+        [
+          11.205338600000001,
+          3.624925,
+          0.09
+        ]
+      ],
+      "exitVelocityM": [
+        -1.5,
+        0,
+        0
+      ]
+    }
+  ],
+  "rankingPoints": [
+    {
+      "name": "Energized",
+      "pieces": 100,
+      "icon": "bolt",
+      "how": "Energized ranking point: the alliance scores at least 100 fuel in its hub."
+    },
+    {
+      "name": "Supercharged",
+      "pieces": 360,
+      "icon": "bolts",
+      "how": "Supercharged ranking point: the alliance scores at least 360 fuel in its hub."
+    },
+    {
+      "name": "Traversal",
+      "pieces": 0,
+      "icon": "ladder",
+      "how": "Traversal ranking point: the alliance earns at least 50 tower points by climbing. The simulator does not score climbs yet, so this one never lights."
+    }
+  ]
+}

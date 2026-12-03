@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "name": "4766-2026",
+  "canBus": "canivore",
+  "chassis": {
+    "massKg": 68.02,
+    "yawInertiaKgM2": 5.298,
+    "bumperSizeM": [0.854, 0.856],
+    "bumperCenterM": [0.026, 0],
+    "deckHeightM": 0.175,
+    "forward": "+x"
+  },
+  "drivetrain": {
+    "type": "swerve",
+    "wheelRadiusM": 0.0508,
+    "wheelFriction": 1.6,
+    "driveEfficiency": 0.92,
+    "frictionCoupling": 0.5,
+    "gyro": { "type": "pigeon2", "can": 21 },
+    "driveRatio": 5.902777777777778,
+    "steerRatio": 18.75,
+    "couplingRatio": 3.125,
+    "driveMotor": "krakenX60FOC",
+    "steerMotor": "krakenX60FOC",
+    "modules": [
+      { "name": "fl", "positionM": [ 0.27305,  0.27305], "drive": 1, "steer": 0, "encoder": 8  },
+      { "name": "fr", "positionM": [ 0.27305, -0.27305], "drive": 3, "steer": 2, "encoder": 9  },
+      { "name": "bl", "positionM": [-0.27305,  0.27305], "drive": 7, "steer": 6, "encoder": 11 },
+      { "name": "br", "positionM": [-0.27305, -0.27305], "drive": 5, "steer": 4, "encoder": 10 }
+    ]
+  },
+  "mechanisms": [
+    {
+      "name": "intakePivot", "joint": "revolute_1_7",
+      "motor": "krakenX60FOC", "motors": [12], "ratio": 30.0,
+      "movingMassKg": 3.8, "rotorZeroAt": "lower", "invert": false
+    },
+    {
+      "name": "climber", "joint": "slider_1_1",
+      "motor": "krakenX60FOC", "motors": [20], "ratio": 45.0, "drumRadiusM": 0.02865,
+      "movingMassKg": 1.3, "rotorZeroAt": "upper", "invert": true
+    }
+  ],
+  "rollers": [
+    { "name": "intakeRoller", "motor": "krakenX60FOC", "motors": [14, 18], "opposed": [18], "inertiaKgM2": 0.0005 },
+    { "name": "indexer",      "motor": "krakenX60FOC", "motors": [13, 15], "opposed": [15], "inertiaKgM2": 0.0005 },
+    { "name": "flywheel",     "motor": "krakenX60FOC", "motors": [16, 17], "opposed": [17], "ratio": 1.0, "inertiaKgM2": 0.0014 }
+  ],
+  "intakes": [
+    { "centerM": [0.52, 0, 0.085], "sizeM": [0.26, 0.62, 0.17], "roller": "intakeRoller", "minRollerRps": 5,
+      "requires": { "mechanism": "intakePivot", "above": -0.2 },
+      "deliverM": [0.50, 0.30], "deliverVelocityM": [-1.5, 0, 0], "transitSeconds": 0.15 }
+  ],
+  "hopper": {
+    "capacity": 40, "preload": 8,
+    "centerM": [0.237, 0, 0.442], "sizeM": [0.69, 0.645, 0.465],
+    "loadCenterM": [0.085, 0, 0.335], "loadSizeM": [0.26, 0.64, 0.32]
+  },
+  "colliders": [],
+  "collision": { "pieceDiameterM": 0.150 },
+  "passives": [
+    { "name": "hookLeft",  "restsToward": "upper", "movesWith": "hookRight" },
+    { "name": "hookRight", "restsToward": "upper", "movesWith": "hookLeft" }
+  ],
+  "conveyors": [
+    { "name": "intake push",    "centerM": [0.50, 0, 0.33],     "sizeM": [0.30, 0.62, 0.30], "roller": "intakeRoller", "directionM": [-1, 0, 0], "metersPerRev": 0.02, "grip": 0.8 },
+    { "name": "floor rollers",  "centerM": [0.20, 0, 0.25],     "sizeM": [0.50, 0.62, 0.12], "roller": "indexer", "directionM": [-1, 0, 0], "metersPerRev": 0.02, "grip": 1.0 },
+    { "name": "centring left",  "centerM": [0.03,  0.23, 0.25], "sizeM": [0.16, 0.18, 0.12], "roller": "indexer", "directionM": [0, -1, 0], "metersPerRev": 0.01, "grip": 0.9 },
+    { "name": "centring right", "centerM": [0.03, -0.23, 0.25], "sizeM": [0.16, 0.18, 0.12], "roller": "indexer", "directionM": [0,  1, 0], "metersPerRev": 0.01, "grip": 0.9 }
+  ],
+  "shooters": [
+    { "flywheel": "flywheel", "feeder": "indexer", "wheelRadiusM": 0.0508,
+      "exitM": [0.0, 0, 0.56], "exitWidthM": 0.17, "launchAngleDeg": 68.5, "yawDeg": 0, "efficiency": 0.455, "spinRatio": 1.3,
+      "feedCenterM": [0.02, 0, 0.26], "feedSizeM": [0.14, 0.32, 0.14],
+      "feedPerSecond": 8, "atOnce": 2, "minFeederRps": 5, "transitSeconds": 0.12 }
+  ],
+  "vision": { "poseEstimate": true, "targeting": true },
+  "cameras": [
+    { "type": "limelight", "name": "limelight-shooter", "poseM": [0.091, 0.002, 0.500], "rpyDeg": [0, 28, 0] },
+    { "type": "limelight", "name": "limelight-lclimb",  "poseM": [-0.30,  0.25, 0.45], "rpyDeg": [0, 15,  143] },
+    { "type": "limelight", "name": "limelight-rclimb",  "poseM": [-0.30, -0.25, 0.45], "rpyDeg": [0, 15, -143] }
+  ],
+  "import": {
+    "passiveJoints": { "revolute_1_8": "hookLeft", "revolute_1_9": "hookRight" },
+    "reassign": [
+      { "link": "right_intake_shoulder", "body": "intakePivot" }
+    ],
+    "excludeLinks": ["^root$", "^smarty_assembly"],
+    "defaultMaterial": "aluminum",
+    "materials": [
+      { "pattern": "ball_redirector|l_brackets|belt_clamp|hook_mount|pulley_4766|slide_piece|3d_print", "material": "pla", "infill": 0.30 },
+      { "pattern": "foam", "material": "foam" },
+      { "pattern": "wood_plate", "material": "wood" },
+      { "pattern": "wheel|tread|roller_wrap", "material": "rubber" },
+      { "pattern": "intake|hopper_wall|lil_axle_support|poll?y_plate", "material": "polycarbonate" }
+    ]
+  }
+}

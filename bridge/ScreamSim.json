@@ -1,0 +1,18 @@
+{
+    "fileName": "ScreamSim.json",
+    "name": "ScreamSim",
+    "version": "0.1.0",
+    "uuid": "6f0c3d0e-52b1-4a4e-9a7b-4766d1c0a5e1",
+    "frcYear": "2026",
+    "mavenUrls": [],
+    "jsonUrl": "",
+    "javaDependencies": [
+        {
+            "groupId": "com.teamscreamrobotics",
+            "artifactId": "screamsim-bridge",
+            "version": "0.1.0"
+        }
+    ],
+    "jniDependencies": [],
+    "cppDependencies": []
+}

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/core/">
+    <Project Path="core/ScreamSim.Cli/ScreamSim.Cli.csproj" />
+    <Project Path="core/ScreamSim.Core.Tests/ScreamSim.Core.Tests.csproj" />
+    <Project Path="core/ScreamSim.Core/ScreamSim.Core.csproj" />
+  </Folder>
+</Solution>
