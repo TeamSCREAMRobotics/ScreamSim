@@ -67,6 +67,8 @@ The simulator opens on a list of the robots in `robots/`. Pick one, pick an alli
 
 **To run it on another computer**, `powershell -ExecutionPolicy Bypass -File package.ps1` builds `dist\ScreamSim` (and `dist\ScreamSim.zip`): `ScreamSim.exe` with the .NET runtime beside it, so nothing needs installing, plus `robots\` and `fields\` as ordinary files and `robot-code\` with the vendordep and the bridge library. Copy a robot's folder into `robots\` there to add it. Packaging needs Godot's export templates on this computer (`%APPDATA%\Godot\export_templates\4.7.2.stable.mono`).
 
+**On GitHub**, every pull request runs the core tests, builds the app and builds the bridge (`.github/workflows/ci.yml`). Every merge to `main` runs them again, then packages the simulator with the 4766 robot, tags the commit and publishes a release with the zip (`.github/workflows/release.yml`). The version is `version.txt` (major.minor) plus a patch number that counts up by itself: `v0.1.0`, `v0.1.1`, and so on. Change `version.txt` in a pull request to start `0.2` or `1.0`.
+
 On the field, panels lie over the view:
 
 - **Top.** On the left, the robot's name and whether the robot code is connected (with what to do about it underneath when it is not). In the middle, the scoreboard: game pieces scored in each alliance's goal, and the match clock.
