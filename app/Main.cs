@@ -158,9 +158,12 @@ public partial class Main : Node3D
     private ImportScreen? _import;
     private string _robotFolder = "";
 
+    /// <summary>The folder that holds robots/ and fields/: beside the program once it is packaged, the repository while run from the Godot editor build.</summary>
+    public static string DataRoot => OS.HasFeature("editor") ? Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..")) : Path.GetDirectoryName(OS.GetExecutablePath())!;
+
     public override void _Ready()
     {
-        string robotFolder = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "robots", "4766-2026"));
+        string robotFolder = Path.GetFullPath(Path.Combine(Main.DataRoot, "robots", "4766-2026"));
         bool import = false;
         foreach (string arg in OS.GetCmdlineUserArgs())
         {
@@ -212,7 +215,7 @@ public partial class Main : Node3D
         if (NextStart ?? (NextRobot == null && (!named || userArgs.Contains("--start-screen"))))
         {
             NextStart = null;
-            _start = new StartScreen(Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "robots")), userArgs);
+            _start = new StartScreen(Path.GetFullPath(Path.Combine(Main.DataRoot, "robots")), userArgs);
             var startLayer = new CanvasLayer();
             startLayer.AddChild(_start);
             AddChild(startLayer);
@@ -255,14 +258,14 @@ public partial class Main : Node3D
             _link.Nt.Set(_link.Nt.Publish($"/SmartDashboard/{chooser}/selected", "string"), _autoName[(slash + 1)..]);
         }
 
-        string fieldFile = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "fields", "2026-rebuilt", "field.json"));
+        string fieldFile = Path.GetFullPath(Path.Combine(Main.DataRoot, "fields", "2026-rebuilt", "field.json"));
         if (File.Exists(fieldFile))
         {
             _field = FieldDefinition.FromJson(File.ReadAllText(fieldFile));
             FieldLength = _field.LengthM;
             FieldWidth = _field.WidthM;
         }
-        string tagFile = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "fields", "2026-rebuilt", "apriltags.json"));
+        string tagFile = Path.GetFullPath(Path.Combine(Main.DataRoot, "fields", "2026-rebuilt", "apriltags.json"));
         if (File.Exists(tagFile)) _tags = AprilTagField.FromJson(File.ReadAllText(tagFile));
         _visionPose = _config.Vision.PoseEstimate;
         _visionTargeting = _config.Vision.Targeting;

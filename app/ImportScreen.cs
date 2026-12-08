@@ -222,7 +222,7 @@ public partial class ImportScreen : Control
     /// <summary>What the field package says about the game: the piece, and how high it has to be thrown.</summary>
     private static ImportContext? FieldContext()
     {
-        string file = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "fields", "2026-rebuilt", "field.json"));
+        string file = Path.GetFullPath(Path.Combine(Main.DataRoot, "fields", "2026-rebuilt", "field.json"));
         if (!File.Exists(file)) return null;
         var field = ScreamSim.Core.Game.FieldDefinition.FromJson(File.ReadAllText(file));
         double? rim = field.Goals.Select(h => h.RimHeightM > 0 ? h.RimHeightM : h.FloorHeightM).Cast<double?>().FirstOrDefault();

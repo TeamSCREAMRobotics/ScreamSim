@@ -1,7 +1,6 @@
 ﻿# ScreamSim
 
-FRC robot simulator that loads a robot from an Onshape URDF export and is driven by the team's own WPILib robot code. See [FRC Simulator Project Plan.md](FRC%20Simulator%20Project%20Plan.md) for the why and [ScreamSim Design.md](ScreamSim%20Design.md) for the how.
-
+FRC robot simulator that loads a robot from an Onshape URDF export and is driven by the team's own WPILib robot code.
 ![The 4766 robot driving on the field](docs/app-field.png)
 
 ## Status
@@ -65,6 +64,8 @@ Then, each time:
    ```
 
 The simulator opens on a list of the robots in `robots/`. Pick one, pick an alliance and press **Open simulator**; **Import a new robot** opens the import form on a new folder. `--robot=FOLDER` on the command line skips the list.
+
+**To run it on another computer**, `powershell -ExecutionPolicy Bypass -File package.ps1` builds `dist\ScreamSim` (and `dist\ScreamSim.zip`): `ScreamSim.exe` with the .NET runtime beside it, so nothing needs installing, plus `robots\` and `fields\` as ordinary files and `robot-code\` with the vendordep and the bridge library. Copy a robot's folder into `robots\` there to add it. Packaging needs Godot's export templates on this computer (`%APPDATA%\Godot\export_templates\4.7.2.stable.mono`).
 
 On the field, panels lie over the view:
 

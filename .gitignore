@@ -12,3 +12,17 @@ testdata/*.zip
 
 # Godot
 app/.godot/
+
+# Packaged builds (package.ps1)
+dist/
+
+# Kept on the computer, not in the repository
+*.mp4
+/*.zip
+bridge/.gradle/
+bridge/build/
+bridge/spike/
+/FRC Simulator Project Plan.md
+/ScreamSim Design.md
+robots/*/robot.before-*.json
+*.bak
