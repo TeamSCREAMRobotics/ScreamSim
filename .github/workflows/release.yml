@@ -1,0 +1,102 @@
+# On every merge to main: run the checks, package the simulator for Windows, tag the commit and
+# publish a release with the zip attached.
+#
+# The version is version.txt (major.minor) plus a patch number that counts up by itself:
+# v0.1.0, v0.1.1, ... Change version.txt in a pull request to start 0.2 or 1.0.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  GODOT_TEMPLATES: 4.7.2.stable.mono
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Package and publish
+    needs: checks
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0        # the tags decide the next version
+
+      - name: Work out the version
+        id: version
+        shell: pwsh
+        run: |
+          $base = (Get-Content version.txt -Raw).Trim()
+          if ($base -notmatch '^\d+\.\d+$') { throw "version.txt must hold major.minor, such as 0.1. It holds '$base'." }
+          $patches = @(git tag --list "v$base.*" | ForEach-Object { if ($_ -match "^v$([regex]::Escape($base))\.(\d+)$") { [int]$Matches[1] } })
+          $patch = if ($patches.Count -gt 0) { ($patches | Measure-Object -Maximum).Maximum + 1 } else { 0 }
+          "version=$base.$patch" >> $env:GITHUB_OUTPUT
+          "Releasing v$base.$patch"
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            11.0.x
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Publish the bridge to the local Maven folder
+        working-directory: bridge
+        run: .\gradlew.bat publishToMavenLocal --console=plain
+
+      - name: Restore Godot from the cache
+        id: godot
+        uses: actions/cache@v4
+        with:
+          path: godot
+          key: godot-${{ env.GODOT_VERSION }}-mono-win64-v1
+
+      - name: Download Godot and its Windows export templates
+        if: steps.godot.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $base = "https://github.com/godotengine/godot/releases/download/$env:GODOT_VERSION"
+          New-Item -ItemType Directory -Force godot/templates | Out-Null
+          curl.exe -L --fail -s -o editor.zip "$base/Godot_v${env:GODOT_VERSION}_mono_win64.zip"
+          Expand-Archive editor.zip godot/editor
+          curl.exe -L --fail -s -o templates.zip "$base/Godot_v${env:GODOT_VERSION}_mono_export_templates.tpz"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("$PWD/templates.zip")
+          $zip.Entries | Where-Object { $_.Name -match '^(version\.txt|windows_release_x86_64(_console)?\.exe)$' } |
+            ForEach-Object { [IO.Compression.ZipFileExtensions]::ExtractToFile($_, "$PWD/godot/templates/$($_.Name)", $true) }
+          $zip.Dispose()
+          Remove-Item editor.zip, templates.zip
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $templates = "$env:APPDATA\Godot\export_templates\$env:GODOT_TEMPLATES"
+          New-Item -ItemType Directory -Force $templates | Out-Null
+          Copy-Item godot/templates/* $templates
+          $godot = (Get-ChildItem godot/editor -Recurse -Filter '*_console.exe' | Select-Object -First 1).FullName
+          ./package.ps1 -Godot $godot -Robots 4766-2026 -Version v${{ steps.version.outputs.version }}
+
+      - name: Tag and publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v${{ steps.version.outputs.version }}"
+          gh release create $tag "dist/ScreamSim-$tag-windows.zip" --target $env:GITHUB_SHA --title "ScreamSim $tag" --generate-notes
