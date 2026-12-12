@@ -76,6 +76,37 @@ if (args.Length >= 3 && args[0] == "solid")
     return 0;
 }
 
+if (args.Length >= 3 && args[0] == "materials")
+{
+    //   screamsim materials <export.zip> <robot.json> [--write]   what each part is taken to be made of, and why
+    // With --write, the materials, and the masses worked out from them, go into the model.json already beside robot.json; nothing else in it changes.
+    using var package = UrdfPackage.Open(args[1]);
+    var model = ImportPipeline.Run(package, RobotConfig.Load(args[2])).Model;
+    foreach (var body in model.Bodies)
+    {
+        Console.WriteLine($"{body.Name}: {body.Parts.Count} parts, {body.MassKg:F2} kg");
+        foreach (var g in body.Parts.GroupBy(p => (p.Material, p.MaterialSource)).OrderByDescending(g => g.Sum(p => p.MassKg)))
+            Console.WriteLine($"    {g.Key.Material,-16} by {g.Key.MaterialSource,-8} {g.Count(),4} parts {g.Sum(p => p.MassKg),7:F2} kg   e.g. {string.Join(", ", g.OrderByDescending(p => p.MassKg).Take(3).Select(p => p.Link.Length > 34 ? p.Link[..34] : p.Link))}");
+    }
+    Console.WriteLine("Decided by: " + string.Join(", ", model.Bodies.SelectMany(b => b.Parts).GroupBy(p => p.MaterialSource).OrderByDescending(g => g.Count()).Select(g => $"{g.Key} {g.Count()} parts ({g.Sum(p => p.MassKg):F1} kg)")));
+    if (args.Contains("--write"))
+    {
+        string modelPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(args[2]))!, "model.json");
+        var existing = RobotModel.FromJson(File.ReadAllText(modelPath));
+        var found = model.Bodies.SelectMany(b => b.Parts.Select(p => (Key: (b.Name, p.Link, p.MeshFile), Part: p))).GroupBy(x => x.Key).ToDictionary(g => g.Key, g => g.First().Part);
+        int set = 0, missing = 0;
+        foreach (var body in existing.Bodies)
+            foreach (var part in body.Parts)
+            {
+                if (found.TryGetValue((body.Name, part.Link, part.MeshFile), out var from)) { part.Material = from.Material; part.MaterialSource = from.MaterialSource; part.CenterM = from.CenterM; part.MassKg = from.MassKg; part.MassSource = from.MassSource; set++; }
+                else missing++;
+            }
+        File.WriteAllText(modelPath, existing.ToJson());
+        Console.WriteLine($"Wrote materials for {set} parts to {modelPath}{(missing > 0 ? $"; {missing} parts in it are not in this export" : "")}");
+    }
+    return 0;
+}
+
 if (args.Length >= 4 && args[0] == "fit-shooter")
 {
     //   screamsim fit-shooter <robot.json> <target height m> <distance m>:<flywheel rps> ...

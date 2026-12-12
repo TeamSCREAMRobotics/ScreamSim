@@ -108,6 +108,9 @@ public partial class Main
         // Polycarbonate walls take more out of a bounce than carpet does.
         var material = new PhysicsMaterial { Friction = 0.4f, Bounce = 0.3f, Absorbent = true };
         UpdateColliderJoints();
+        // The widest solid block fixed to the chassis is the frame and bumpers; its top is where the bumpers end.
+        if (AllColliders().Where(c => c.Body.Length == 0 || c.Body == RobotModel.ChassisName).MaxBy(c => c.SizeM[0] * c.SizeM[1]) is { } slab)
+            _bumperTopM = slab.CenterM[2] + slab.SizeM[2] / 2 + 0.01;
         foreach (var c in AllColliders())
         {
             var box = c.PoseAtZero();
@@ -125,6 +128,7 @@ public partial class Main
             var inBody = _model.ZeroPoseInChassis(c.Body).Inverse() * box;
             var node = new CollisionShape3D { Name = name, Shape = shape, Transform = ToGodot(RelativePose(c.Body, carrier) * inBody) };
             parent.AddChild(node);
+            _shapeBody[node.GetInstanceId()] = c.Body;
             if (c.Body != carrier) _movingShapes.Add((node, c.Body, carrier, inBody));
         }
     }
