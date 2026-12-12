@@ -161,8 +161,24 @@ public partial class Main : Node3D
     /// <summary>The folder that holds robots/ and fields/: beside the program once it is packaged, the repository while run from the Godot editor build.</summary>
     public static string DataRoot => OS.HasFeature("editor") ? Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..")) : Path.GetDirectoryName(OS.GetExecutablePath())!;
 
+    /// <summary>The window size the panels and text are designed for; at this size they are drawn at their own size.</summary>
+    private static readonly Vector2 DesignSize = new(1600, 900);
+
+    /// <summary>
+    /// Panels, buttons and text grow and shrink with the window, so they stay the same share of it
+    /// on a small laptop and on a large monitor. The 3D view is not stretched: it is always drawn sharp.
+    /// </summary>
+    private void FitUiToWindow()
+    {
+        var window = GetWindow();
+        Vector2 size = window.Size;
+        window.ContentScaleFactor = Mathf.Clamp(Mathf.Min(size.X / DesignSize.X, size.Y / DesignSize.Y), 0.6f, 4f);
+    }
+
     public override void _Ready()
     {
+        GetWindow().SizeChanged += FitUiToWindow;
+        FitUiToWindow();
         string robotFolder = Path.GetFullPath(Path.Combine(Main.DataRoot, "robots", "4766-2026"));
         bool import = false;
         foreach (string arg in OS.GetCmdlineUserArgs())
