@@ -118,6 +118,11 @@ public partial class Main
         _banner = Ui.Text("", 15, wrap: true);
         _bannerCard = Ui.Card(_banner, 12, new Color(0.20f, 0.15f, 0.05f, 0.95f));
         page.AddChild(_bannerCard);
+        // ---- A hit that was hard on the robot.
+        _impactText = Ui.Text("", 15, wrap: true);
+        _impactCard = Ui.Card(_impactText, 12);
+        _impactCard.TooltipText = "An estimate from what the parts are made of, to show which hits to avoid. It is not a structural analysis.";
+        _impactCard.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin;
         _toast = Ui.Text("", 15, Ui.Ask);
         _toast.HorizontalAlignment = HorizontalAlignment.Center;
         page.AddChild(_toast);
@@ -133,7 +138,11 @@ public partial class Main
         BuildStatusRows();
         _side = Ui.Column(8, _status);
         _side.MouseFilter = Control.MouseFilterEnum.Ignore;
-        var middle = Ui.Row(8, Ui.Spacer(), _side);
+        // The hit warning sits in the open space beside the status panel, so nothing else moves when it appears.
+        var notes = Ui.Column(6, _impactCard);
+        notes.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        notes.MouseFilter = Control.MouseFilterEnum.Ignore;
+        var middle = Ui.Row(8, notes, _side);
         middle.MouseFilter = Control.MouseFilterEnum.Ignore;
         middle.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         page.AddChild(middle);
@@ -205,6 +214,12 @@ public partial class Main
             Row("shots", "Shots");
             Row("score", "Score");
         }
+        if (_impacts != null)
+        {
+            Head("Hits off the bumpers");
+            Row("hits", "Hard hits");
+            Row("worst", "Worst");
+        }
         if (_session.Mechanisms.Count + _session.Rollers.Count > 0) Head("Mechanisms");
         foreach (var m in _session.Mechanisms) Row("m:" + m.Name, m.Name);
         foreach (var r in _session.Rollers) Row("r:" + r.Config.Name, r.Config.Name);
@@ -254,7 +269,7 @@ public partial class Main
             _periodStart = _session.Time;
             _between = _periodOver = false;
             if (_practice) { _mode = 1; _blueScore = _redScore = 0; }
-            if (_practice || _mode == 1) _session.Battery.Recharge();    // a timed run starts on a fresh battery
+            if (_practice || _mode == 1) { _session.Battery.Recharge(); _impacts?.Reset(); }    // a timed run starts on a fresh battery and a clean record
         }
         // The battery runs down in the timed modes. In plain teleop it stays full, so it can be driven for as long as it takes.
         _session.Battery.Drain = _manageDs && (_practice || _mode == 1);
@@ -271,6 +286,9 @@ public partial class Main
         _clockWasEnabled = _enabled;
     }
 
+    private Label _impactText = null!;
+    private PanelContainer _impactCard = null!;
+    private bool _impactDamage;
     private Label[] _bluePips = [], _redPips = [];
     private RpIcon[] _blueIcons = [], _redIcons = [];
 
@@ -475,6 +493,15 @@ public partial class Main
         _toast.Text = _elapsed < _movedNoteUntil ? "The robot code set its own position, so the robot was moved there."
             : _elapsed < _allianceNoteUntil ? "Alliance changed. If the autonomous now drives to the wrong side, restart the robot code: some code sets its paths up for one alliance and keeps them." : "";
         _toast.Visible = _toast.Text.Length > 0;
+        var hit = ImpactNote();
+        _impactCard.Visible = hit != null;
+        if (hit is { } note && (note.Text != _impactText.Text || note.Damage != _impactDamage))
+        {
+            _impactText.Text = note.Text;
+            _impactDamage = note.Damage;
+            var edge = note.Damage ? Ui.Bad : Ui.Ask;
+            _impactCard.AddThemeStyleboxOverride("panel", Ui.Box(new Color(edge.R * 0.28f, edge.G * 0.22f, edge.B * 0.22f, 0.95f), 8, 12, edge));
+        }
 
         // The driver station.
         bool red = RedAlliance;
@@ -515,6 +542,12 @@ public partial class Main
             hopper.Text = $"{_fuelHandler.Held} of {_fuelHandler.Capacity}";
             _values["shots"].Text = _fuelHandler.Shots.ToString();
             _values["score"].Text = $"blue {_blueScore}   red {_redScore}";
+        }
+        if (_impacts != null && _values.TryGetValue("hits", out var hits))
+        {
+            hits.Text = _impacts.Hard + _impacts.Damaging == 0 ? "none" : $"{_impacts.Hard} hard, {_impacts.Damaging} damaging";
+            hits.AddThemeColorOverride("font_color", _impacts.Damaging > 0 ? Ui.Bad : _impacts.Hard > 0 ? Ui.Ask : Colors.White);
+            _values["worst"].Text = _impacts.Worst is { } worst ? $"{worst.Body} {worst.Severity * 100:F0}% of its limit" : "";
         }
         foreach (var m in _session.Mechanisms)
         {

@@ -200,6 +200,8 @@ public partial class Main : Node3D
             else if (arg == "--demo=fuel") { _demo = true; _demoFuel = true; }
             else if (arg.StartsWith("--demo=climb")) { _demo = true; _demoClimb = true; _climbPov = arg.EndsWith(":left") ? 270 : 90; }
             else if (arg == "--demo=roll") _rollTest = true;
+            else if (arg == "--tilt-debug") _tiltDebug = true;
+            else if (arg.StartsWith("--demo=ram:")) _ramSpeed = double.Parse(arg["--demo=ram:".Length..], System.Globalization.CultureInfo.InvariantCulture);   // no robot code: shove the robot forward at this speed, to see what it hits
             else if (arg == "--demo=hopper") _hopperTest = true;
             else if (arg.StartsWith("--demo=hopper:agitate:"))
             {
@@ -601,7 +603,10 @@ public partial class Main : Node3D
         // otherwise the CAD's mass estimate, scaled to the robot's real mass; otherwise a guess.
         var chassis = _config.Chassis;
         var cad = _model?.MassProperties() ?? (0, Vec3.Zero, Vec3.Zero);
-        var com = chassis.ComM is { Length: 3 } c ? new Vec3(c[0], c[1], c[2]) : cad.MassKg > 1 ? cad.Com : new Vec3(0, 0, 0.2);
+        var com = chassis.ComM is { Length: 3 } c ? new Vec3(c[0], c[1], c[2]) : cad.MassKg > 1 ? RobotModel.CentreOfMass(cad.Com, cad.MassKg, chassis.MassKg) : new Vec3(0, 0, 0.2);
+        // --com-height=METRES tries a centre-of-mass height without editing robot.json, for checking how the robot pitches.
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--com-height=")) is { } tall)
+            com = new Vec3(com.X, com.Y, double.Parse(tall["--com-height=".Length..], System.Globalization.CultureInfo.InvariantCulture));
         double scale = cad.MassKg > 1 ? chassis.MassKg / cad.MassKg : 0;
         double boxTilt = chassis.MassKg * (length * length * 0.6 + chassis.HeightM * chassis.HeightM) / 12;
         double rollInertia = chassis.TiltInertiaKgM2 is { Length: 2 } ti ? ti[0] : scale > 0 ? cad.Inertia.X * scale : boxTilt;
@@ -638,6 +643,7 @@ public partial class Main : Node3D
             });
         AddChild(_chassis);
         BuildRobotColliders();
+        BuildImpacts();
         // Everything drawn hangs off this node.
         _visual = new Node3D { Name = "Visual" };
         _chassis.AddChild(_visual);
@@ -734,6 +740,7 @@ public partial class Main : Node3D
         _poseHistory.Clear();
         _nextVision = 0;
         _visionBlankUntil = 0;
+        ForgetImpacts(false);
     }
 
     private void ResetRobot()
@@ -745,6 +752,7 @@ public partial class Main : Node3D
         if (red && _startOverride == null) PlaceRobot(FieldLength - p[0], FieldWidth - p[1], (deg + 180) * Math.PI / 180);
         else PlaceRobot(p[0], p[1], deg * Math.PI / 180);
         _link.DriverStation.PoseSeed++; // odometry follows the robot back to the start
+        ForgetImpacts(true);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -777,6 +785,36 @@ public partial class Main : Node3D
             Push(body, _contact.WheelForce(body, i, _session.Swerve.Modules[i].Force));
         foreach (var skid in _contact.SkidForces(body, Surface)) Push(body, skid);
         StepFuel(body, delta);
+        if (_tiltDebug && _tiltTicks > 0)
+        {
+            _tiltTicks--;
+            var sw = _session.Swerve;
+            GD.Print($"  tick t={_session.Time:F4} v=({body.BodyVelocity.X:F2},{body.BodyVelocity.Y:F2},{body.BodyVelocity.Z:F2}) pitch {body.Pitch * 180 / Math.PI:F2} deg rate {-spin.Y * 180 / Math.PI:F0} deg/s z {body.Position.Z * 1000:F1} mm loads [{string.Join(",", _contact.Loads.Select(l => l.ToString("F0")))}] tread [{string.Join(" ", sw.Modules.Select(m => $"({m.Force.X:F0},{m.Force.Y:F0})"))}] wheel speeds [{string.Join(",", sw.Modules.Select(m => (m.WheelSpeed * sw.Config.WheelRadiusM).ToString("F2")))}]");
+        }
+        if (_tiltDebug)
+        {
+            // Worst lean, hardest braking and lightest wheel in each half second, for checking how the robot pitches.
+            _tiltPitch = Math.Max(_tiltPitch, Math.Abs(body.Pitch)); _tiltRoll = Math.Max(_tiltRoll, Math.Abs(body.Roll));
+            _tiltLight = Math.Min(_tiltLight, _contact.Loads.Min());
+            double accel = (new Vec2(body.Velocity.X, body.Velocity.Y) - _tiltLastV).Length / delta; _tiltLastV = new Vec2(body.Velocity.X, body.Velocity.Y);
+            _tiltAccel = Math.Max(_tiltAccel, accel);
+            if (_session.Time >= _tiltNext)
+            {
+                GD.Print($"TILT: t={_session.Time:F1} pitch {_tiltPitch * 180 / Math.PI:F1} deg, roll {_tiltRoll * 180 / Math.PI:F1} deg, peak accel {_tiltAccel / 9.81:F2} g, lightest wheel {_tiltLight:F0} N, speed {fieldVelocity.Length:F1} m/s, height {body.Position.Z * 1000:F1} mm");
+                _tiltNext = _session.Time + 0.5; _tiltPitch = _tiltRoll = _tiltAccel = 0; _tiltLight = double.MaxValue;
+            }
+        }
+        if (_ramSpeed > 0 && _elapsed > 1.5)
+        {
+            // Everything that is part of the robot goes together, or the joints between them yank it over.
+            var shove = _chassis.GlobalTransform.Basis.X * (float)_ramSpeed;
+            _chassis.LinearVelocity = shove;
+            foreach (var part in _mechColliders.Values) part.LinearVelocity = shove;
+            foreach (var piece in _fuel) if (piece.Held) piece.Body.LinearVelocity = shove;
+            _ramSpeed = 0;
+            _tiltTicks = 40;
+        }
+        StepImpacts();
         if (_rollTest) RollTest();
         if (_demoClimb && (int)(_session.Time * 4) != _climbLogTick)
         {

@@ -23,6 +23,12 @@ public sealed class Part
     public string MassSource { get; set; } = "cad";
     /// <summary>Centre of mass in the body frame (link origin when CAD gave none).</summary>
     public Vec3 Com { get; init; }
+    /// <summary>What the part is made of, as a <see cref="StructuralMaterial"/> name. Filled by <c>MaterialEstimator</c>; empty in a model from before that.</summary>
+    public string Material { get; set; } = "";
+    /// <summary>What decided <see cref="Material"/>: "catalog", "name", "density", "colour" or "default".</summary>
+    public string MaterialSource { get; set; } = "";
+    /// <summary>Middle of the part's shape in the body frame, metres: where it is, for parts the CAD gave no centre of mass. Null in a model from before this was recorded.</summary>
+    public double[]? CenterM { get; set; }
 }
 
 /// <summary>A rigid group of parts. The chassis is the root body; every other body hangs off one joint.</summary>
@@ -118,6 +124,23 @@ public sealed class RobotModel
             iz += m * (d.X * d.X + d.Y * d.Y);
         }
         return (mass, com, new Vec3(ix, iy, iz));
+    }
+
+    /// <summary>Height, metres, at which mass the CAD does not show is taken to sit: bumpers, wiring, fasteners and the like are low on a robot.</summary>
+    public const double UnmodelledMassHeightM = 0.10;
+
+    /// <summary>
+    /// The robot's centre of mass, given the CAD's estimate and what the robot really weighs. A CAD
+    /// model nearly always comes out lighter than the robot: bumpers, wiring, fasteners and
+    /// pneumatics are missing or weightless. That missing mass is low and roughly central, so it is
+    /// put over the middle of the drivetrain at <see cref="UnmodelledMassHeightM"/>. Leaving it out
+    /// puts the centre of mass too high and the robot tips when it brakes.
+    /// </summary>
+    public static Vec3 CentreOfMass(Vec3 cadCom, double cadMassKg, double realMassKg)
+    {
+        if (cadMassKg <= 0 || realMassKg <= cadMassKg) return cadCom;
+        double share = cadMassKg / realMassKg;
+        return new Vec3(cadCom.X * share, cadCom.Y * share, cadCom.Z * share + UnmodelledMassHeightM * (1 - share));
     }
 
     /// <summary>Pose of a body frame in the chassis frame with every joint at zero.</summary>

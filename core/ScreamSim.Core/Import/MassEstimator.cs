@@ -56,6 +56,15 @@ public static class MassEstimator
         ["^limelight"] = 0.12,
     };
 
+    /// <summary>The material a part's name or colour points to, for weighing it; null when neither says, or when it is a bought part whose inside is unknown.</summary>
+    private static Material? Inferred(Part part)
+    {
+        var (material, source) = MaterialEstimator.Guess(part, null);
+        if (source is not ("name" or "colour") || material == StructuralMaterial.Component) return null;
+        // Printed parts are mostly air inside; everything else is weighed solid.
+        return material == StructuralMaterial.PrintedPlastic ? Material.Pla() : new Material(material.Name, material.DensityKgM3);
+    }
+
     public static void Apply(RobotModel model, UrdfPackage package, MassOptions options)
     {
         var catalog = options.Catalog.Concat(BuiltInCatalog)
@@ -81,7 +90,9 @@ public static class MassEstimator
                 continue;
             }
 
-            var material = rules.FirstOrDefault(r => r.Pattern.IsMatch(part.Link)).Material ?? options.Default;
+            // A rule from robot.json first; then what the part's name or colour says it is made of, so a
+            // see-through wall is weighed as polycarbonate and not as the same shape in aluminium; then the default.
+            var material = rules.FirstOrDefault(r => r.Pattern.IsMatch(part.Link)).Material ?? Inferred(part) ?? options.Default;
             var stats = package.Stats(part.MeshFile);
             if (material == null || stats == null)
             {

@@ -24,6 +24,7 @@ public static class ImportPipeline
                 body.Parts.RemoveAll(part => exclude.Any(r => r.IsMatch(part.Link) || r.IsMatch(part.MeshFile)));
         }
         MassEstimator.Apply(model, package, ToMassOptions(config.Import));
+        MaterialEstimator.Apply(model, package);
         var audit = ImportAudit.Build(package, model, config.Chassis.MassKg);
         return new ImportResult(model, audit);
     }

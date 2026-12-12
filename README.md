@@ -77,6 +77,10 @@ On the field, panels lie over the view:
 - **Bottom left:** change the view, reset the robot, reset the field, move the robot to where the code thinks it is.
 - **Bottom right:** **Controls** lists every key and gamepad button. **Robot settings** edits the robot's physical numbers (below). **Update from CAD** opens the import form on this robot. **Change robot** goes back to the list.
 
+**Hits off the bumpers.** The bumpers are for hitting things; an extended intake or a hopper wall is not. When a mechanism, or anything fixed to the frame above the bumpers, runs into the field, a line appears under the top bar: amber for a hard hit, red when it would likely have bent or broken something, with what was hit, how fast, and how that compares with what the part can take. The Status panel counts them, and a timed run or **Reset robot** starts the count again. Rubbing along a wall and leaning on it do not count, only running into it.
+
+The numbers are estimates. On import each part is given a material without asking anyone: from its name (`polycarb`, `aluminum`, `3d_print`, a motor or a bolt), else from its density when the designer set a material in CAD (the CAD's mass over the mesh's volume), else from its colour (see-through is polycarbonate, silver and grey aluminium, strong colours printed plastic), else aluminium. A hit's energy is the robot's mass and speed at the spot that touched; what the part can take is the springy energy of the material near that spot (yield² / 2 × modulus, times its volume), of which one hit is taken to use 8 %. That share is a judgement, not a measurement, and nothing here knows about wall thickness, fasteners or where the load really goes: treat a warning as "avoid that", not as a structural analysis. `screamsim materials <export.zip> <robot.json>` lists what every part was taken to be and why; add `--write` to put the materials into a `model.json` from before this existed without importing again.
+
 Every button has a key, and the buttons never take the keyboard, so the keys always drive the robot. **H** hides the panels and **F3** shows the detailed text readout that was the whole interface before.
 
 **Robot settings** changes weight, resistance to spinning, start position, wheel grip, each mechanism's ratio and friction, each roller's ratio and inertia, the shooter's angle, speed and spin, the hopper, and where each camera sits. Each has a line saying what it means and what is typical. A value that cannot be used is marked and blocks saving. **Save and reload robot** writes only the changed values into the settings file, leaving the rest of the file exactly as it was, keeps a copy of the file as it was before the first save (`robot.json.bak`), and reloads the robot at its start. The robot code keeps running.
@@ -139,7 +143,7 @@ Where the mass sits matters now. It comes from the CAD mass estimate unless `rob
 
 | Setting | Meaning | Default |
 | --- | --- | --- |
-| `comM` | Centre of mass: x forward, y left, z up from the floor, metres. | from CAD |
+| `comM` | Centre of mass: x forward, y left, z up from the floor, metres. Set it if you have measured it. | from CAD, with the mass the CAD does not show (the robot's real mass minus the CAD's estimate: bumpers, wiring, fasteners) put 10 cm up over the middle of the drivetrain. Parts with no mass in CAD are weighed as what their name or colour says they are |
 | `tiltInertiaKgM2` | Moments of inertia about the centre of mass: roll, pitch. | from CAD |
 | `heightM` | Tallest point of the robot, used when it tips over. | 0.5 |
 | `contactSagM` | How far the robot settles into tread and carpet; sets contact stiffness. | 0.002 |
