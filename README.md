@@ -1,4 +1,4 @@
-﻿# ScreamSim
+# ScreamSim
 
 FRC robot simulator that loads a robot from an Onshape URDF export and is driven by the team's own WPILib robot code.
 ![The 4766 robot driving on the field](docs/app-field.png)
@@ -109,6 +109,33 @@ The first gamepad is the driver (port 0) and a second one is the operator (port 
 
 The green outline on the floor is the robot code's odometry pose; the robot itself is the simulator's truth.
 
+## Several robots on one field
+
+Each computer runs ScreamSim with its own robot and its own robot code, exactly as above. **Shared match** (bottom right) then puts them on one field:
+
+1. On one computer press **Host a match on this computer**. Its panel lists the addresses the others can use.
+2. On each other computer press **Look for matches on this network** and pick the match, or type the host's address and press **Join**.
+3. The host chooses the mode and presses Enable or Start match. Every robot is enabled, timed and stopped together, as the field does at an event. A joined computer can stop its own robot at any time (Space); it stays stopped until the host stops everyone.
+
+What is shared, and how:
+
+- Each computer simulates its own robot in full, so driving feels the same as on its own. It tells the others where the robot is thirty times a second.
+- The other robots are drawn with their real shape when this computer has the same robot folder under `robots/`, and as a coloured block otherwise. Either way they are solid blocks the size of their bumpers and as tall as the robot.
+- Contact between robots is approximate. On each computer the other robot is a block with that robot's mass, pulled toward where its own computer says it is with about the force a robot's wheels can make. So a robot that drives into yours pushes you as hard as a robot can and no harder, and a robot you drive into gives way a little and is pushed for real on its own computer a moment later. The block stops at the field's walls and structures as the robot does, so a robot pushed against a wall stays at the wall. Pushing matches work roughly; they are not exact, and the block stays flat on the floor even when the robot it stands for is tilted.
+- Each robot starts at one of three places on its side: **Start at** in the panel, Blue 1 to 3 and Red 1 to 3, numbered from each alliance's drivers' left. A robot that joins takes the first free place on its alliance. The place is across the field; the distance from the wall and the heading are the start in `robot.json`. If another robot, a field structure or a bump is in the way, the robot is put down at the nearest free place instead. **Reset robot** returns to the same place.
+- If two robots do end up in the same place (robot code that sets its own start pose can do this), they pass through each other until every part of both is clear, so they do not throw each other.
+- Game pieces are shared: everyone sees the same pieces in the same places, and a piece one robot picks up is gone for the others. Each piece is simulated by one computer at a time: the computer of the robot nearest to it while a robot is within about a metre, and the host otherwise. So your own intake, hopper and shots act with no delay, and another robot's shot is seen leaving it and landing where its own computer says. Two robots fighting over the same piece is settled by whichever is nearer; it is approximate, like robot contact.
+- The score is shared: a piece that goes into a hub is counted once, and every scoreboard shows the host's total.
+- Only the host resets the field (**Reset field** or F); every computer's field goes back with it, and each robot gets its preload again. Starting or joining a match also puts the field back, and so does leaving one.
+- A robot that leaves the match takes the pieces inside it along.
+- If the host stops answering for a second, the joined robots are disabled until it is back.
+
+Up to six robots. The match uses UDP port 5820 on the host; only the host has to be reachable. If 5820 is taken or blocked, change **Match port** in the panel to the same number on every computer; it is remembered. The first time a computer hosts, Windows Firewall asks whether to allow ScreamSim: say yes for private networks.
+
+To try it on one computer, open ScreamSim twice, host in one window and join `127.0.0.1` in the other. Nothing can block that connection, so if it works there and not between two computers, the network or the firewall is the cause. The panel says which: the top bar shows *Match: no answer* when nothing has ever come back (address, network or firewall), *Match: host lost* when it worked and then stopped, and the panel reports a different ScreamSim version by name. Two copies of robot code on one computer both want NetworkTables port 5810, so the second window needs its own: set **Robot code port** in the panel (or start it with `--port=5811`) and start that robot code on the same port. Without robot code the second window still shows the link working.
+
+Command line, after `--`: `--host[=PORT]`, `--join=ADDRESS[:PORT]`, `--name=NAME`, `--station=1..3`, and `--match-debug` to print the link's state once a second.
+
 ## Odometry against the simulator's true pose
 
 Wheel odometry and the true pose agree to a couple of centimetres in ordinary driving. They part company when the treads really slide: snapping the stick from full forward to sideways at speed skids the robot roughly 10 to 20 cm, as it would on carpet, and wheels cannot see a sideways skid. A tread that has broken loose sideways slides on kinetic friction, 80% of static. How readily that happens is set in the `drivetrain` section of `robot.json`:
@@ -198,9 +225,11 @@ Every fuel on the field is a ball in the physics engine: 5.91 in across, 0.215 k
 - **Shooters.** Each entry in `shooters` is one lane with its own mouth and exit; two lanes can share a flywheel and a feeder. A ball whose centre reaches a lane's mouth (`feedCenterM`, `feedSizeM`) while the feeder turns is taken, at most `feedPerSecond`, and leaves the exit `transitSeconds` later at the flywheel's surface speed times `efficiency`, with `spreadDeg` and `speedSpread` of scatter, on top of the robot's own motion. Each shot takes energy out of the flywheel, so a burst sags and recovers. A ball that never reaches a mouth is never shot.
 - **Spin.** A shot leaves with backspin: its surface moves at `spinRatio` times the speed it flies at (one wheel against a fixed hood gives about 1; 0 for none). In the air the spin lifts the ball, and when it lands the spin grabs the carpet and stops it or sends it back toward the robot. For 4766, 1.3 was chosen because the real robot's long shots roll back; at 1.0 they stop dead where they land. `--demo=roll` throws the same shot with and without spin and reports where each lands and stops. `fit-shooter` takes the spin into account.
 - **Squeeze.** A ball's solid core is 6% smaller than the ball, standing in for foam that gives, and a mechanism's hopper walls push with limited torque, so fuel can jam a mechanism and squeezing it does not shove the robot.
+- **Under the frame.** A ball on the floor cannot get under the frame or bumpers. The frame's solid parts stop a few centimetres short of the floor, and left to the physics engine a ball pressed hard against that lower edge was squeezed under and then held the robot up. The sides of every chassis part that reaches below a ball's height are treated as going down to the floor: a ball there is kept beside the frame and pushed along.
+- **Coming to rest.** A ball on the carpet that stays within 5 mm for half a second is put to rest, and whatever touches it next wakes it. The physics engine only rests a ball when everything it touches can rest, and a robot never does, so one robot leaning on the pile used to keep the whole pile active.
 - **Hubs.** The funnel and net are solid to fuel. A ball that drops to the bottom of the throat scores for that hub's alliance and rolls back out of one of the four exits. Every scored ball counts; hub active and inactive periods are not modelled.
 
-The two trips through the intake and through the shooter are the only places a ball is carried rather than simulated. `--demo=hopper` checks the whole path without robot code: it shoots the preload, feeds loose fuel to the intake until the hopper is full, and shoots that.
+The two trips through the intake and through the shooter are the only places a ball is carried rather than simulated. `--demo=hopper` checks the whole path without robot code: it shoots the preload, feeds loose fuel to the intake until the hopper is full, and shoots that. `--demo=plough` (with robot code) puts the intake down and drives hard through the centre pile, sideways while spinning, and back. `--fuel-debug` prints once a second how many balls are active, how many times a ball was kept from under the frame, and any ball sunk into a solid part or inside the robot's outline but not in the hopper.
 
 Settings in `robot.json` (see `robots/4766-2026/robot.json` for the full set):
 

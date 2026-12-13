@@ -24,7 +24,8 @@ public partial class Main
     private double _bumperTopM = 0.20;
     /// <summary>Contacts before this time are not hits: the robot has just been picked up and put down.</summary>
     private double _impactsFrom;
-    private double _ramSpeed;
+    private double _ramSpeed, _ramAt = 1.5;
+    private int _ramTimes = 1;
     private bool _tiltDebug;
     private int _tiltTicks;
     private double _tiltPitch, _tiltRoll, _tiltAccel, _tiltNext, _tiltLight = double.MaxValue;
@@ -69,7 +70,7 @@ public partial class Main
             for (int i = 0; i < state.GetContactCount(); i++)
             {
                 // Only the field's structures count: not the floor, and not game pieces.
-                if (state.GetContactColliderObject(i) is not StaticBody3D other || (other.CollisionLayer & LayerStructure) == 0) continue;
+                if (state.GetContactColliderObject(i) is not PhysicsBody3D other || (other.CollisionLayer & LayerStructure) == 0) continue;
                 // Where the robot touched and which way it was pushed. The engine's own impulse figure is an
                 // estimate that it repeats every step, so the energy is worked out here from the robot's mass
                 // and how fast that spot was moving. Only speed straight into the surface counts: rubbing
@@ -79,7 +80,9 @@ public partial class Main
                 var at = state.GetContactLocalPosition(i);
                 // The robot as one rigid thing, just before this step: a mechanism that meets a wall has the whole robot behind it.
                 var arm = at - chassisCentre;
-                float closing = -(chassisBefore.Linear + chassisBefore.Angular.Cross(arm)).Dot(normal);
+                // Another robot is moving too: what counts is how fast the two were closing.
+                var theirs = other is RigidBody3D ? state.GetContactColliderVelocityAtPosition(i) : Vector3.Zero;
+                float closing = -(chassisBefore.Linear + chassisBefore.Angular.Cross(arm) - theirs).Dot(normal);
                 if (closing <= 0) continue;
                 var axes = _chassis.GlobalTransform.Basis.Inverse();
                 double energy = ImpactModel.StopEnergy(_config.Chassis.MassKg, ToVec(_chassis.Inertia), ToVec(axes * arm), ToVec(axes * normal), closing);

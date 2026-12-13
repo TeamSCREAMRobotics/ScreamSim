@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,6 +19,7 @@ namespace ScreamSim.App;
 /// Coordinates: WPILib field and robot frames are x forward, y left, z up. Godot is y up, so a
 /// WPILib (x, y, z) sits at Godot (x, z, -y). Yaw keeps its sign: counter-clockwise from above.
 ///
+/// Shared matches have their own switches: see Match.cs.
 /// Command line (after "--"):  --robot=FOLDER  --import  --camera=0|1|2  --look=x,y,z,tx,ty,tz  --start=x,y,deg  --screenshot=FILE  --after=SECONDS  --demo
 /// </summary>
 public partial class Main : Node3D
@@ -102,7 +103,7 @@ public partial class Main : Node3D
     private bool _demoShuttle, _shuttleDown, _ccd;
     private double _bumpStick = 0.45;
     private bool _demoBump;
-    private bool _demoFuel, _demoClimb;
+    private bool _demoFuel, _demoClimb, _demoPlough;
     private int _climbLogTick = -1, _climbPov = 90;
     private bool _rollTest, _hopperTest, _hopperStill;
     private double _hopperPivot;
@@ -138,7 +139,9 @@ public partial class Main : Node3D
     private double _visionBlankUntil;
     private bool _wasAuto;
     private ulong _lastDiag;
-    private int _port = 5810;
+    /// <summary>The NetworkTables port the robot code serves on. Kept across reloads of the scene.</summary>
+    public static int LinkPort = 5810;
+    private int _port = LinkPort;
     private long _slipTicks;
     private double _maxGap;
     private double _elapsed;
@@ -198,10 +201,18 @@ public partial class Main : Node3D
             else if (arg == "--demo=bump") { _demo = true; _demoBump = true; }
             else if (arg == "--demo=bumpfast") { _demo = true; _demoBump = true; _bumpStick = 0.9; }
             else if (arg == "--demo=fuel") { _demo = true; _demoFuel = true; }
+            else if (arg == "--demo=plough") { _demo = true; _demoPlough = true; }
             else if (arg.StartsWith("--demo=climb")) { _demo = true; _demoClimb = true; _climbPov = arg.EndsWith(":left") ? 270 : 90; }
             else if (arg == "--demo=roll") _rollTest = true;
             else if (arg == "--tilt-debug") _tiltDebug = true;
-            else if (arg.StartsWith("--demo=ram:")) _ramSpeed = double.Parse(arg["--demo=ram:".Length..], System.Globalization.CultureInfo.InvariantCulture);   // no robot code: shove the robot forward at this speed, to see what it hits
+            else if (arg.StartsWith("--demo=ram:"))
+            {
+                // No robot code: shove the robot forward at this speed, to see what it hits. --demo=ram:SPEED[:AFTER[:TIMES]], shoves one second apart.
+                var ram = arg["--demo=ram:".Length..].Split(':').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                _ramSpeed = ram[0];
+                if (ram.Length > 1) _ramAt = ram[1];
+                if (ram.Length > 2) _ramTimes = (int)ram[2];
+            }
             else if (arg == "--demo=hopper") _hopperTest = true;
             else if (arg.StartsWith("--demo=hopper:agitate:"))
             {
@@ -217,7 +228,7 @@ public partial class Main : Node3D
             else if (arg == "--demo=tank") _tankTest = true;
             else if (arg.StartsWith("--watch=")) _watch.Add(arg["--watch=".Length..]);   // a robot topic to print with the log
             else if (arg == "--alliance=red") _startRed = true;
-            else if (arg.StartsWith("--port=")) _port = int.Parse(arg["--port=".Length..]);
+            else if (arg.StartsWith("--port=")) _port = LinkPort = NextStart == null && NextRobot == null ? int.Parse(arg["--port=".Length..]) : LinkPort;
             else if (arg.StartsWith("--camera=")) _cameraMode = int.Parse(arg["--camera=".Length..]);
             else if (arg.StartsWith("--start=")) _startOverride = arg["--start=".Length..].Split(',').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
             else if (arg.StartsWith("--look="))
@@ -318,6 +329,7 @@ public partial class Main : Node3D
             }
         }
 
+        MatchArgs();
         BuildWorld();
         BuildRobot(robotFolder);
         BuildFuel();
@@ -636,11 +648,14 @@ public partial class Main : Node3D
         // bumper rectangle from robot.json, in pieces where that names cutouts.
         bool fromCad = _config.Collision.FromCad && _model?.Colliders.Any(c => c.Body.Length == 0) == true;
         foreach (var r in fromCad ? [] : chassis.Footprint())
+        {
+            AddLowPart(new Pose(Mat3.Identity, new Vec3(r.X, r.Y, height / 2 + 0.05)), r.SizeX, r.SizeY, height);
             _chassis.AddChild(new CollisionShape3D
             {
                 Shape = new BoxShape3D { Size = new Vector3((float)r.SizeX, height, (float)r.SizeY) },
                 Position = new Vector3((float)r.X, height / 2 + 0.05f, (float)-r.Y),
             });
+        }
         AddChild(_chassis);
         BuildRobotColliders();
         BuildImpacts();
@@ -741,6 +756,7 @@ public partial class Main : Node3D
         _nextVision = 0;
         _visionBlankUntil = 0;
         ForgetImpacts(false);
+        GhostProxies();
     }
 
     private void ResetRobot()
@@ -749,8 +765,13 @@ public partial class Main : Node3D
         double deg = p.Length > 2 ? p[2] : 0;
         // robot.json gives the blue start; red starts at the same spot turned through the field centre.
         bool red = _manageDs ? _link.DriverStation.RedAlliance : RedAlliance;
-        if (red && _startOverride == null) PlaceRobot(FieldLength - p[0], FieldWidth - p[1], (deg + 180) * Math.PI / 180);
-        else PlaceRobot(p[0], p[1], deg * Math.PI / 180);
+        double x = p[0], y = p[1];
+        // In a shared match the robot starts at the place its driver picked, as far from the wall as robot.json says.
+        if (Net != null && Station > 0 && _startOverride == null) y = StationY(Station);
+        if (red && _startOverride == null) { x = FieldLength - x; y = FieldWidth - y; deg += 180; }
+        // Never inside another robot or the field: the nearest free place instead.
+        if (Net != null) (x, y) = FreeSpot(x, y, deg * Math.PI / 180);
+        PlaceRobot(x, y, deg * Math.PI / 180);
         _link.DriverStation.PoseSeed++; // odometry follows the robot back to the start
         ForgetImpacts(true);
     }
@@ -785,6 +806,7 @@ public partial class Main : Node3D
             Push(body, _contact.WheelForce(body, i, _session.Swerve.Modules[i].Force));
         foreach (var skid in _contact.SkidForces(body, Surface)) Push(body, skid);
         StepFuel(body, delta);
+        FuelDebug(body);
         if (_tiltDebug && _tiltTicks > 0)
         {
             _tiltTicks--;
@@ -804,14 +826,14 @@ public partial class Main : Node3D
                 _tiltNext = _session.Time + 0.5; _tiltPitch = _tiltRoll = _tiltAccel = 0; _tiltLight = double.MaxValue;
             }
         }
-        if (_ramSpeed > 0 && _elapsed > 1.5)
+        if (_ramSpeed > 0 && _elapsed > _ramAt)
         {
             // Everything that is part of the robot goes together, or the joints between them yank it over.
             var shove = _chassis.GlobalTransform.Basis.X * (float)_ramSpeed;
             _chassis.LinearVelocity = shove;
             foreach (var part in _mechColliders.Values) part.LinearVelocity = shove;
             foreach (var piece in _fuel) if (piece.Held) piece.Body.LinearVelocity = shove;
-            _ramSpeed = 0;
+            if (--_ramTimes > 0) _ramAt += 1; else _ramSpeed = 0;
             _tiltTicks = 40;
         }
         StepImpacts();
@@ -844,6 +866,7 @@ public partial class Main : Node3D
             _wheelOdom += (sum / sw.Modules.Count).Rotate(_heading);
         }
         _session.Fill(_link.InFrame, _heading - _gyroOffset, yawRate, _tilt);
+        StepMatch();
         UpdateDriverStation();
         // An autonomous routine usually begins by declaring where the robot is, and the robot is then
         // moved there. Until that has happened the cameras would report the old spot, straight into
@@ -968,6 +991,21 @@ public partial class Main : Node3D
                 _link.SetJoystick(0, buttons, -1, 0, ly, 0, trigger, 0, 0);
                 return;
             }
+            else if (_demoPlough)
+            {
+                // Intake down and running, then hard through whatever fuel is ahead, sideways while spinning, and back:
+                // rough driving in a pile, to see whether any piece ends up somewhere it should not be.
+                double u = t - 4.1;
+                if (u > 0 && u < 1.5) ly = -0.9;
+                else if (u <= 0) { }
+                else if (u < 3) { lx = -0.8; rx = 0.7; }
+                else if (u < 4.5) { lx = 0.8; rx = -0.7; }
+                else if (u < 6) ly = 0.9;
+                else if (u < 7.5) { ly = -0.9; rx = 0.5; }
+                else if (u < 9) ly = 0.9;
+                _link.SetJoystick(0, t < 3.5 ? 0 : t < 4.1 ? 1 : u < 9.5 ? 1 << 5 : 0, -1, lx, ly, 0, 0, rx, 0);
+                return;
+            }
             else if (_demoClimb)
             {
                 // One press of the D-pad (right, or left with --demo=climb:left): the robot code's own climb, start to finish.
@@ -1035,9 +1073,9 @@ public partial class Main : Node3D
             case Key.P when _haveOdom: PlaceRobot(_odom.X, _odom.Y, _odomDeg * Math.PI / 180); break;
             case Key.V: _visionPose = !_visionPose; break;
             case Key.F: StageFuel(); break;
-            case Key.G: _manageDs = !_manageDs; if (!_manageDs) _enabled = false; break;
-            case Key.Enter when _manageDs: _enabled = !_enabled; break;
-            case Key.Space: _enabled = false; break;
+            case Key.G: ToggleDriverStation(); break;
+            case Key.Enter when _manageDs: ToggleEnable(); break;
+            case Key.Space: StopMine(); break;
             case Key.Key1: SetMode(0); break;
             case Key.Key2: SetMode(1); break;
             case Key.Key3: SetMode(2); break;
@@ -1063,6 +1101,7 @@ public partial class Main : Node3D
             foreach (var body in _model.Bodies.Where(b => b.Parent != null))
                 _bodyNodes[body.Name].Transform = ToGodot(_model.PoseInChassis(body.Name, _jointPositions));
         }
+        DrawProxies();
 
         if (ReadOdometry() is { } read && read.Serial != _odomSerial && read.Pose is { Length: 3 } p)
         {
