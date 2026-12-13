@@ -14,6 +14,7 @@ namespace ScreamSim.App;
 /// does the same; the buttons never take the keyboard, so the keys go on driving the robot.
 ///
 /// Test hooks (after "--"):  --ui=settings | controls | hidden | detailed   --ui-set=LABEL=VALUE   --ui-save
+///                           --ui=match | match-find   (the shared match panel; match-find also looks for matches)
 ///                           --ui-match=0 | 1 | 2   (teleop, autonomous or practice match, enabled from the start)
 ///                           --ui-score=N           (blue starts with N scored, to see the ranking points light)
 /// </summary>
@@ -60,7 +61,7 @@ public partial class Main
         _auto = Ui.Button("Auto", "Run the autonomous routine the robot code has chosen (2).", () => SetMode(1));
         _blue = Ui.Button("Blue", "Blue alliance. Changing sides puts the robot back at its start (B).", () => SetAlliance(false));
         _red = Ui.Button("Red", "Red alliance. Changing sides puts the robot back at its start (B).", () => SetAlliance(true));
-        _enable = Ui.Button("Enable", "", () => _enabled = !_enabled, Ui.Good.Darkened(0.25f), 17);
+        _enable = Ui.Button("Enable", "", ToggleEnable, Ui.Good.Darkened(0.25f), 17);
         _enable.CustomMinimumSize = new Vector2(150, 0);
         _practiceButton = Ui.Button("Practice match", $"A whole match: {AutoSeconds:F0} seconds of autonomous, a short pause, then {Clock(TeleopSeconds)} of teleop (3).", () => SetMode(2));
         _dsHere = Ui.Row(6, _teleop, _auto, _practiceButton, new Control { CustomMinimumSize = new Vector2(10, 0) }, _blue, _red, new Control { CustomMinimumSize = new Vector2(10, 0) }, _enable);
@@ -68,7 +69,9 @@ public partial class Main
         _dsOwner = Ui.Button("", "", ToggleDriverStation);
 
         // ---- Top: which robot and whether its code is connected on the left, the scoreboard in the middle.
-        var who = Ui.Card(Ui.Row(12, Ui.Text(_config.Name, 19), _pill), 8);
+        _matchPill = Ui.Text("", 14);
+        _matchPill.Visible = false;
+        var who = Ui.Card(Ui.Row(12, Ui.Text(_config.Name, 19), _pill, _matchPill), 8);
         who.SizeFlagsVertical = Control.SizeFlags.ShrinkBegin;
         var top = Ui.Row(8, who, Ui.Spacer());
         top.MouseFilter = Control.MouseFilterEnum.Ignore;
@@ -142,7 +145,17 @@ public partial class Main
         var notes = Ui.Column(6, _impactCard);
         notes.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         notes.MouseFilter = Control.MouseFilterEnum.Ignore;
-        var middle = Ui.Row(8, notes, _side);
+        // The status panel is as tall as the robot has mechanisms, sensors and cameras. It scrolls when it does not
+        // fit, so it can never push the driver station and the buttons below it off the bottom of the window.
+        _status.MouseFilter = Control.MouseFilterEnum.Pass;
+        var sideScroll = new ScrollContainer
+        {
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
+            SizeFlagsVertical = Control.SizeFlags.Fill,
+            MouseFilter = Control.MouseFilterEnum.Pass,
+        };
+        sideScroll.AddChild(_side);
+        var middle = Ui.Row(8, notes, sideScroll);
         middle.MouseFilter = Control.MouseFilterEnum.Ignore;
         middle.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         page.AddChild(middle);
@@ -158,6 +171,7 @@ public partial class Main
             Ui.Button("Reset field", "Put every game piece back where a match starts (F).", StageFuel),
             _snap, _visionButton);
         var screens = Ui.Row(6,
+            Ui.Button("Shared match", "Put several robots on one field, each driven from its own computer.", () => ShowMatch(_matchPanel == null)),
             Ui.Button("Controls", "Which keys and gamepad buttons do what (F1).", () => ShowControls(_controls == null)),
             Ui.Button("Robot settings", "Change weight, grip, ratios, the shooter and the cameras.", () => ShowSettings(_settings == null)),
             Ui.Button("Update from CAD", "Open the import form on this robot (F2).", OpenImport),
@@ -174,6 +188,8 @@ public partial class Main
         {
             if (arg == "--ui=settings") ShowSettings(true);
             else if (arg == "--ui=controls") ShowControls(true);
+            else if (arg == "--ui=match") ShowMatch(true);
+            else if (arg == "--ui=match-find") { ShowMatch(true); FindMatches(); }
             else if (arg == "--ui=hidden") _ui.Visible = false;
             else if (arg == "--ui=detailed") _detailed = true;
             else if (arg.StartsWith("--ui-set=") && arg.IndexOf('=', 9) is > 0 and var eq) _uiSet.Add((arg[9..eq], arg[(eq + 1)..]));
@@ -235,6 +251,7 @@ public partial class Main
     /// <summary>0 teleop, 1 autonomous, 2 a practice match (autonomous, then teleop, each for its real length).</summary>
     private void SetMode(int mode)
     {
+        if (Following) { Note("The host chooses the mode and starts the match."); return; }
         if (!_manageDs) return;
         _practice = mode == 2;
         _mode = mode == 0 ? 0 : 1;      // a practice match waits in autonomous, as a real one does
@@ -264,11 +281,12 @@ public partial class Main
 
     private void RunMatchClock()
     {
+        if (FollowHostClock()) return;
         if (_enabled && !_clockWasEnabled)
         {
             _periodStart = _session.Time;
             _between = _periodOver = false;
-            if (_practice) { _mode = 1; _blueScore = _redScore = 0; }
+            if (_practice) { _mode = 1; ResetScore(); }
             if (_practice || _mode == 1) { _session.Battery.Recharge(); _impacts?.Reset(); }    // a timed run starts on a fresh battery and a clean record
         }
         // The battery runs down in the timed modes. In plain teleop it stays full, so it can be driven for as long as it takes.
@@ -355,6 +373,7 @@ public partial class Main
 
     private void ToggleDriverStation()
     {
+        if (Net != null) { Note("In a shared match this window is the driver station. Leave the match to hand it to another program."); return; }
         _manageDs = !_manageDs;
         if (!_manageDs) _enabled = false;
     }
@@ -388,6 +407,7 @@ public partial class Main
         }
         if (_settings != null) return;
         ShowControls(false);
+        if (_matchPanel != null) ShowMatch(false);
         _settings = new SettingsPanel(_config, Path.Combine(_robotFolder, _configFile), ReloadRobot, () => ShowSettings(false))
         {
             CustomMinimumSize = new Vector2(520, 0),
@@ -402,6 +422,7 @@ public partial class Main
         if (_controls != null) { _controls.QueueFree(); _controls = null; }
         if (!show) return;
         ShowSettings(false);
+        if (_matchPanel != null) ShowMatch(false);
         static Control Line(string keys, string what)
         {
             var k = Ui.Text(keys, 15);
@@ -429,6 +450,7 @@ public partial class Main
             Line("P", "move the robot to where the code thinks it is"),
             Line("V", "cameras report position: on or off"),
             Line("G", "hand the driver station to another program, or take it back"),
+            Line("Shared match", "the button at the bottom right: several robots, one field"),
             Line("H", "hide or show these panels"),
             Line("F3", "detailed readout, for tuning"),
             Line("F2", "update the robot from its CAD or code"),
@@ -456,6 +478,7 @@ public partial class Main
             case Key.F1: ShowControls(_controls == null); return true;
             case Key.Escape:
                 if (_controls != null) ShowControls(false);
+                else if (_matchPanel != null) ShowMatch(false);
                 else if (_settings != null) ShowSettings(false);
                 return true;
         }
@@ -493,6 +516,7 @@ public partial class Main
         _toast.Text = _elapsed < _movedNoteUntil ? "The robot code set its own position, so the robot was moved there."
             : _elapsed < _allianceNoteUntil ? "Alliance changed. If the autonomous now drives to the wrong side, restart the robot code: some code sets its paths up for one alliance and keeps them." : "";
         _toast.Visible = _toast.Text.Length > 0;
+        UpdateMatchUi();
         var hit = ImpactNote();
         _impactCard.Visible = hit != null;
         if (hit is { } note && (note.Text != _impactText.Text || note.Damage != _impactDamage))
@@ -516,8 +540,9 @@ public partial class Main
         Ui.Paint(_practiceButton, _practice ? Ui.Accent.Darkened(0.2f) : Ui.Raised);
         Ui.Paint(_blue, red ? Ui.Raised : Ui.Blue);
         Ui.Paint(_red, red ? Ui.Red : Ui.Raised);
-        _enable.Text = _practice ? (_enabled ? "Stop match" : "Start match") : _enabled ? "Disable" : "Enable";
-        _enable.TooltipText = _enabled ? "Stop the robot (Enter, or Space at any time)." : _linked ? "Start the robot (Enter)." : "Nothing will move until the robot code is connected.";
+        _teleop.Disabled = _auto.Disabled = _practiceButton.Disabled = Following;
+        _enable.Text = Following ? (_enabled ? "Stop my robot" : "Host starts the match") : _practice ? (_enabled ? "Stop match" : "Start match") : _enabled ? "Disable" : "Enable";
+        _enable.TooltipText = Following ? "The host starts and stops every robot. You can stop your own at any time (Space)." : _enabled ? "Stop the robot (Enter, or Space at any time)." : _linked ? "Start the robot (Enter)." : "Nothing will move until the robot code is connected.";
         Ui.Paint(_enable, _enabled ? Ui.Bad.Darkened(0.2f) : Ui.Good.Darkened(0.3f));
 
         _cameraButton.Text = "View: " + CameraNames[Math.Clamp(_cameraMode, 0, CameraNames.Length - 1)];

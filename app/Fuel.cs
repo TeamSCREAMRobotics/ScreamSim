@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -44,6 +44,23 @@ public partial class Main
         public Vec3 From, To, EndVelocity, EndSpin;
         /// <summary>Seconds left during which a piece just thrown passes through the robot rather than clipping it.</summary>
         public double Clear;
+        /// <summary>Where it was when it last moved any distance, and how long it has stayed there, seconds.</summary>
+        public Vector3 RestAt;
+        public double RestFor;
+        // In a shared match (Pieces.cs)
+        /// <summary>The same number on every computer in a match.</summary>
+        public uint Id;
+        /// <summary>This computer simulates it. Always true outside a shared match.</summary>
+        public bool Mine = true;
+        /// <summary>Made here: this computer's until the host has heard of it, by this time.</summary>
+        public double ClaimUntil = double.NegativeInfinity;
+        /// <summary>It left the field. Kept, out of sight, so the others can be told.</summary>
+        public bool Gone;
+        /// <summary>Inside another computer's robot: drawn where that computer says, touching nothing.</summary>
+        public bool RemoteCarried;
+        public ScreamSim.Core.Shared.PieceState Net;
+        public double NetAt = double.NegativeInfinity, PassProxiesUntil;
+        public bool NetNew;
     }
 
     private readonly List<Piece> _fuel = [];
@@ -91,7 +108,9 @@ public partial class Main
         _packedShape = new SphereShape3D { Radius = radius * (1 - PackedSquish) };
         // Squeezed foam gets past its neighbours by giving way, which rigid balls can only do with less friction, and it does not bounce.
         _packedPhysics = new PhysicsMaterial { Friction = 0.2f, Bounce = 0.1f };
+        _hostStaged = true;
         StageFuel();
+        _hostStaged = false;
     }
 
     /// <summary>
@@ -121,6 +140,7 @@ public partial class Main
             {
                 if (c.Body.Length > 0 && c.Body != RobotModel.ChassisName) GD.PushWarning($"Collider '{c.Name}': no body '{c.Body}' in the model; fixed to the chassis.");
                 _chassis.AddChild(new CollisionShape3D { Name = name, Shape = shape, Transform = ToGodot(box) });
+                AddLowPart(box, c.SizeM[0], c.SizeM[1], c.SizeM[2]);
                 continue;
             }
             string? carrier = CarrierOf(c.Body);
@@ -132,6 +152,94 @@ public partial class Main
             if (c.Body != carrier) _movingShapes.Add((node, c.Body, carrier, inBody));
         }
     }
+
+    /// <summary>
+    /// The solid parts fixed to the chassis that reach too near the floor for a piece to pass under:
+    /// the frame and bumpers. Each as the pose that takes a robot-frame point into the box's own
+    /// frame and back, its half length and width, and the height of its top.
+    /// </summary>
+    private readonly List<(Pose ToBox, Pose FromBox, double Hx, double Hy, double Top)> _lowParts = [];
+
+    private void AddLowPart(Pose box, double sizeX, double sizeY, double sizeZ)
+    {
+        double diameter = _field?.FuelDiameterM ?? 0.15;
+        if (box.T.Z - sizeZ / 2 < diameter * 0.9) _lowParts.Add((box.Inverse(), box, sizeX / 2, sizeY / 2, box.T.Z + sizeZ / 2));
+    }
+
+    /// <summary>How far outside a low part a point is, seen from above; negative when it is over the part.</summary>
+    private static double OutsideLowPart((Pose ToBox, Pose FromBox, double Hx, double Hy, double Top) part, Vec3 point)
+    {
+        var l = part.ToBox.Apply(point);
+        double ex = Math.Abs(l.X) - part.Hx, ey = Math.Abs(l.Y) - part.Hy;
+        return ex <= 0 && ey <= 0 ? Math.Max(ex, ey) : Math.Sqrt(Math.Max(ex, 0) * Math.Max(ex, 0) + Math.Max(ey, 0) * Math.Max(ey, 0));
+    }
+
+    /// <summary>
+    /// A piece on the floor cannot be under the frame: there is no room. The physics engine alone
+    /// lets it happen. The frame is a box that stops short of the floor, so a piece pressed hard
+    /// against its lower edge, or one the robot's nose has lifted over, is squeezed down and under,
+    /// and then holds the robot up. So the frame's sides are treated as reaching the floor: a piece
+    /// that low is kept beside the frame, pushed along as the robot moves, and the robot feels the push.
+    /// </summary>
+    private void KeepFromUnderFrame(Piece piece, BodyState body, double mass)
+    {
+        var p = piece.Rel;
+        double radius = piece.Packed ? _packedShape.Radius : _fuelShape.Radius;
+        // Only pieces down where the frame is: not one the robot hangs above, nor one resting on top of it.
+        if (p.Z + radius < -0.01 || p.Z > radius * 2.2) return;
+        // The engine's own contact holds a piece off a face it touches squarely; this takes over a little further in.
+        double reach = radius - 0.005;
+        Vec3? to = null;
+        double least = double.MaxValue;
+        bool clear = false;
+        void Try(Vec3 spot)
+        {
+            double move = (spot - p).Length;
+            bool free = true;
+            foreach (var other in _lowParts)
+                if (spot.Z <= other.Top && OutsideLowPart(other, spot) < reach - 1e-4) { free = false; break; }
+            // A spot clear of every part beats a nearer one that is inside the next part along.
+            if ((free && !clear) || (free == clear && move < least)) { to = spot; least = move; clear = free; }
+        }
+        foreach (var part in _lowParts)
+        {
+            if (p.Z > part.Top) continue;
+            var l = part.ToBox.Apply(p);
+            double ex = Math.Abs(l.X) - part.Hx, ey = Math.Abs(l.Y) - part.Hy;
+            if (ex >= reach || ey >= reach) continue;
+            if (ex <= 0 && ey <= 0)
+            {
+                // Right under it: out through any of the four sides.
+                Try(part.FromBox.Apply(new Vec3(part.Hx + reach, l.Y, l.Z)));
+                Try(part.FromBox.Apply(new Vec3(-part.Hx - reach, l.Y, l.Z)));
+                Try(part.FromBox.Apply(new Vec3(l.X, part.Hy + reach, l.Z)));
+                Try(part.FromBox.Apply(new Vec3(l.X, -part.Hy - reach, l.Z)));
+                continue;
+            }
+            double dx = Math.Max(ex, 0) * Math.Sign(l.X), dy = Math.Max(ey, 0) * Math.Sign(l.Y), d = Math.Sqrt(dx * dx + dy * dy);
+            if (d >= reach) continue;
+            // Part way under an edge or a corner: straight back out.
+            Try(part.FromBox.Apply(new Vec3(l.X + dx / d * (reach - d), l.Y + dy / d * (reach - d), l.Z)));
+        }
+        if (to is not { } target || least < 1e-6) return;
+
+        var ball = piece.Body;
+        var push = body.Rotation * (target - p);
+        var away = push.Normalized();
+        var at = ToField(ball.GlobalPosition);
+        ball.Sleeping = false;
+        ball.GlobalPosition += FromField(push);
+        // It leaves at least as fast as the frame is coming, and takes that much momentum off the robot.
+        double closing = (ToField(ball.LinearVelocity) - body.VelocityAt(at)).Dot(away);
+        if (closing < 0)
+        {
+            var gained = FromField(away * -closing);
+            ball.LinearVelocity += gained;
+            _chassis.ApplyImpulse(-gained * (float)mass, FromField(at - body.Position));
+        }
+        _keptOut++;
+    }
+    private int _keptOut;
 
     /// <summary>What the importer found solid in the CAD, and what robot.json adds by hand.</summary>
     private IEnumerable<ColliderConfig> AllColliders() =>
@@ -424,9 +532,14 @@ public partial class Main
     /// <summary>Clear the field and put every fuel back where it starts a match; the robot gets its preload.</summary>
     private void StageFuel()
     {
+        if (Following && !_hostStaged) { Note("In a shared match the host puts the field back."); return; }
         foreach (var piece in _fuel) piece.Body.QueueFree();
         _fuel.Clear();
-        _blueScore = _redScore = 0;
+        _pieceById.Clear();
+        _made = 0;
+        _stagedFor = Net;
+        if (Net is { IsHost: true }) { StageEpoch++; _owners.Clear(); }
+        ResetScore();
         double d = _field?.FuelDiameterM ?? 0.15;
         // The preload sits in the hopper.
         var robot = _chassis.GlobalTransform;
@@ -443,9 +556,11 @@ public partial class Main
         }
         _fuelHandler.Held = _fuel.Count;
         if (_field == null) return;
+        // Numbered in the order they are put down, which is the same on every computer with this field.
+        uint number = 0;
         foreach (var stack in _field.Fuel)
             foreach (var at in stack.Positions(d))
-                AddFuel(FieldToGodot(at.X, at.Y, d / 2 + 0.002), Vector3.Zero);
+                AddFuel(FieldToGodot(at.X, at.Y, d / 2 + 0.002), Vector3.Zero, ++number);
     }
 
     /// <summary>Places in the hopper for so many pieces, from the floor up: each clear of the robot's solid parts and of the ones already placed.</summary>
@@ -470,19 +585,36 @@ public partial class Main
     {
         if (centre.Z - radius < _config.Chassis.DeckHeightM) return false;
         UpdateColliderJoints();
+        return SunkInRobot(centre, radius).Depth <= 0;
+    }
+
+    /// <summary>
+    /// How far a ball of this radius centred here, in the robot frame, is sunk into the robot's
+    /// solid parts as the mechanisms now stand, metres (0 or less when it touches none), and the
+    /// part it is deepest in. Call UpdateColliderJoints first.
+    /// </summary>
+    private (double Depth, string Part) SunkInRobot(Vec3 centre, double radius)
+    {
+        double worst = double.NegativeInfinity;
+        string part = "";
         foreach (var c in AllColliders())
         {
             var pose = c.PoseAtZero();
             if (c.Body.Length > 0 && _model != null && _model.Bodies.Any(b => b.Name == c.Body))
                 pose = _model.PoseInChassis(c.Body, _colliderJoints) * _model.ZeroPoseInChassis(c.Body).Inverse() * pose;
             var local = pose.Inverse().Apply(centre);
-            double dx = Math.Max(Math.Abs(local.X) - c.SizeM[0] / 2, 0), dy = Math.Max(Math.Abs(local.Y) - c.SizeM[1] / 2, 0), dz = Math.Max(Math.Abs(local.Z) - c.SizeM[2] / 2, 0);
-            if (dx * dx + dy * dy + dz * dz < radius * radius) return false;
+            double ex = Math.Abs(local.X) - c.SizeM[0] / 2, ey = Math.Abs(local.Y) - c.SizeM[1] / 2, ez = Math.Abs(local.Z) - c.SizeM[2] / 2;
+            double dx = Math.Max(ex, 0), dy = Math.Max(ey, 0), dz = Math.Max(ez, 0);
+            // Outside the box: the distance to it. Inside: how far in from the nearest face.
+            double outside = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+            double depth = outside > 0 ? radius - outside : radius - Math.Max(ex, Math.Max(ey, ez));
+            if (depth > worst) { worst = depth; part = c.Name; }
         }
-        return true;
+        return (worst, part);
     }
 
-    private Piece AddFuel(Vector3 position, Vector3 velocity)
+    /// <param name="id">The piece's number in a shared match; 0 for one this computer's robot brought or made, which gets a number of this computer's own.</param>
+    private Piece AddFuel(Vector3 position, Vector3 velocity, uint id = 0)
     {
         var ball = new RigidBody3D
         {
@@ -503,7 +635,13 @@ public partial class Main
         ball.AddChild(shape);
         ball.AddChild(new MeshInstance3D { Mesh = _fuelMesh, MaterialOverride = _fuelMaterial });
         _fuelRoot.AddChild(ball);
-        var piece = new Piece { Body = ball, Shape = shape };
+        var piece = new Piece { Body = ball, Shape = shape, Id = id };
+        if (id == 0)
+        {
+            piece.Id = ScreamSim.Core.Shared.PieceState.FirstMadeBy(Net?.Id ?? 0) | (++_made & ScreamSim.Core.Shared.PieceState.MadeMask);
+            piece.ClaimUntil = _elapsed + 1;
+        }
+        _pieceById[piece.Id] = piece;
         _fuel.Add(piece);
         return piece;
     }
@@ -563,6 +701,7 @@ public partial class Main
         int held = 0;
         foreach (var piece in _fuel)
         {
+            if (piece.Gone || piece.RemoteCarried) { piece.Near = piece.Held = false; continue; }
             if (piece.Transit != 0) { held++; continue; }
             var offset = ToField(piece.Body.GlobalPosition) - body.Position;
             piece.Near = Math.Abs(offset.X) < 1.5 && Math.Abs(offset.Y) < 1.5 && Math.Abs(offset.Z) < 1.5;
@@ -594,6 +733,7 @@ public partial class Main
         {
             var piece = _fuel[i];
             var ball = piece.Body;
+            if (piece.Gone || piece.RemoteCarried) continue;
 
             if (piece.Transit != 0)
             {
@@ -633,7 +773,7 @@ public partial class Main
                 bool fed = false;
                 for (int k = 0; k < _config.Shooters.Count && !fed; k++)
                 {
-                    if (!_fuelHandler.TryFeed(k, piece.Rel)) continue;
+                    if (!piece.Mine || !_fuelHandler.TryFeed(k, piece.Rel)) continue;
                     var shooter = _config.Shooters[k];
                     piece.Transit = 2;
                     piece.Shooter = k;
@@ -672,7 +812,7 @@ public partial class Main
             }
 
             // The intake: a ball on the floor in its zone is lifted into the hopper, if there is room where it lands.
-            if (collecting && piece.Near && _fuelHandler.IntakeFor(piece.Rel) is { } intake)
+            if (collecting && piece.Mine && piece.Near && _fuelHandler.IntakeFor(piece.Rel) is { } intake)
             {
                 double y = Math.Clamp(piece.Rel.Y, intake.CenterM[1] - intake.SizeM[1] / 2 + radius, intake.CenterM[1] + intake.SizeM[1] / 2 - radius);
                 Vec3? landing = null;
@@ -713,17 +853,19 @@ public partial class Main
                     }
                 }
             }
+            if (piece.Near) KeepFromUnderFrame(piece, body, mass);
             if (ball.Sleeping) continue;
 
             var p = ToField(ball.GlobalPosition);
             // A ball that left the building.
-            if (p.Z < -1) { RemoveFuel(i); continue; }
+            if (p.Z < -1) { if (piece.Mine) RemoveFuel(i); continue; }
 
             // The hubs: a ball that reaches the floor of the throat scores and rolls back out of an exit.
+            // In a shared match only the computer simulating the piece counts it, so it is counted once.
             foreach (var goal in _field.Goals)
             {
-                if (!goal.Scores(p, radius)) continue;
-                if (goal.Alliance == "red") _redScore++; else _blueScore++;
+                if (!piece.Mine || !goal.Scores(p, radius)) continue;
+                Scored(goal.Alliance == "red");
                 if (goal.ExitsM.Length == 0) { RemoveFuel(i); break; }
                 var exit = goal.ExitsM[_fuelRandom.Next(goal.ExitsM.Length)];
                 ball.GlobalPosition = FieldToGodot(exit[0], exit[1], exit[2]);
@@ -756,11 +898,59 @@ public partial class Main
                     ball.ApplyCentralForce(-along * (float)(rolling + settling));
                 }
             }
+
+            // The physics engine rests a ball only when everything it touches, directly or through
+            // other balls, can rest too, and a robot never does: one robot leaning on the pile kept
+            // all of it awake for good. So a ball lying on the carpet that has not gone anywhere for
+            // a while is put to rest here. Whatever then pushes it wakes it again.
+            if (onCarpet && (ball.GlobalPosition - piece.RestAt).LengthSquared() < RestWithinM * RestWithinM && ball.AngularVelocity.LengthSquared() < 1)
+            {
+                piece.RestFor += delta;
+                if (piece.RestFor > RestAfterS) ball.Sleeping = true;
+            }
+            else
+            {
+                piece.RestAt = ball.GlobalPosition;
+                piece.RestFor = 0;
+            }
         }
+    }
+
+    /// <summary>A ball on the carpet that stays within this distance, metres, for this long, seconds, is at rest.</summary>
+    private const float RestWithinM = 0.005f;
+    private const double RestAfterS = 0.5;
+
+    private static readonly bool FuelDebugOn = OS.GetCmdlineUserArgs().Contains("--fuel-debug");
+    private double _fuelDebugNext;
+
+    /// <summary>For --fuel-debug: once a second, how many pieces the physics engine is still working on and which are sunk into the robot.</summary>
+    private void FuelDebug(BodyState body)
+    {
+        if (!FuelDebugOn || _elapsed < _fuelDebugNext) return;
+        _fuelDebugNext = _elapsed + 1;
+        UpdateColliderJoints();
+        var toRobot = body.Rotation.Transpose();
+        double radius = _fuelShape.Radius;
+        var sunk = new List<string>();
+        var inside = new List<string>();
+        foreach (var piece in _fuel)
+        {
+            if (piece.Gone || piece.RemoteCarried || piece.Transit != 0 || !piece.Near) continue;
+            var rel = toRobot * (ToField(piece.Body.GlobalPosition) - body.Position);
+            var (depth, part) = SunkInRobot(rel, piece.Packed ? _packedShape.Radius : radius);
+            if (depth > 0.02) sunk.Add($"{(piece.Held ? "held" : "loose")} ({rel.X:F2},{rel.Y:F2},{rel.Z:F2}) {depth * 1000:F0} mm into {part}");
+            double[] bc = _config.Chassis.BumperCenterM, bs = _config.Chassis.BumperSizeM;
+            if (!piece.Held && Math.Abs(rel.X - bc[0]) < bs[0] / 2 && Math.Abs(rel.Y - bc[1]) < bs[1] / 2 && rel.Z < 1.0) inside.Add($"({rel.X:F2},{rel.Y:F2},{rel.Z:F2}) {depth * 1000:F0} mm {part}");
+        }
+        int awake = _fuel.Count(p => !p.Body.Sleeping && !p.Body.Freeze), moving = _fuel.Count(p => !p.Body.Freeze && !p.Body.Sleeping && p.Body.LinearVelocity.Length() > 0.03f);
+        var tilt = _chassis.GlobalTransform.Basis.Y.AngleTo(Vector3.Up) * 180 / Math.PI;
+        GD.Print($"FUEL: t={_elapsed:F0} kept out {_keptOut} tilt {tilt:F1} held {_fuelHandler.Held} collected {_fuelHandler.Collected} [{string.Join(" ", _session.Mechanisms.Select(m => $"{m.Name} {m.Joint.Position:F2}"))}] awake {awake}, moving {moving}, fps {Engine.GetFramesPerSecond():F0}, robot at ({body.Position.X:F2},{body.Position.Y:F2}), sunk {sunk.Count}{(sunk.Count > 0 ? ": " + string.Join("; ", sunk.Take(6)) : "")}, in outline not hopper {inside.Count}{(inside.Count > 0 ? ": " + string.Join("; ", inside.Take(8)) : "")}");
     }
 
     private void RemoveFuel(int index)
     {
+        if (Net != null) { MarkGone(_fuel[index]); return; }
+        _pieceById.Remove(_fuel[index].Id);
         _fuel[index].Body.QueueFree();
         _fuel.RemoveAt(index);
     }
